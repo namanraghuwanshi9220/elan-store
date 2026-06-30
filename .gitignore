@@ -1,0 +1,7 @@
+.env
+docker-compose.override.yml
+wp-content/plugins/elan-core/node_modules/
+wp-content/plugins/elan-core/.pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.log

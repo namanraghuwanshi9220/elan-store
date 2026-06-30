@@ -1,0 +1,165 @@
+/*
+Theme Name: Élan Store Theme
+Theme URI: https://élan.store
+Author: Élan Styling Team
+Description: A minimalist custom theme designed for subscription-based apparel styling.
+Version: 1.0.0
+Text Domain: elan-theme
+*/
+/* 
+Theme Name: Élan Store Theme
+Version: 1.0.0
+*/
+
+/* Reset & Global Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1e1e24;
+    background-color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 1. Mint Green Promo/Announcement Bar */
+.promo-bar {
+    background-color: #a3e2d5; /* Stitch Fix exact mint green shade */
+    color: #1a3c34;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.promo-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.promo-link {
+    text-decoration: underline;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.promo-close {
+    position: absolute;
+    right: 24px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #1a3c34;
+    font-weight: bold;
+}
+
+/* 2. Main Navigation Bar (Flexbox Centered) */
+.main-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-bottom: 1px solid #eaeaea;
+    background-color: #ffffff;
+}
+
+/* Left Section */
+.nav-left {
+    display: flex;
+    gap: 24px;
+    flex: 1; /* Equal spacing allocation */
+}
+
+.nav-item {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2b3a8f; /* Deep Stitch Fix blue */
+    transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Center Section (Logo) */
+.nav-center {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+.brand-logo {
+    font-family: 'Playfair Display', serif; /* Serif bold look for premium feel */
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #2b3a8f;
+    text-transform: uppercase;
+}
+
+/* Right Section */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.nav-utility-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2b3a8f;
+}
+
+.nav-utility-item:hover {
+    color: #000;
+}
+
+/* Take Your Style Quiz (Yellow Button) */
+.cta-quiz-btn {
+    background-color: #e4e234; /* Stitch Fix signature soft yellow button */
+    color: #1e1e24;
+    padding: 10px 24px;
+    border-radius: 50px; /* Fully rounded capsules */
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.cta-quiz-btn:hover {
+    background-color: #d1cf2c;
+    transform: translateY(-1px);
+}
+
+.cta-quiz-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-navbar {
+        padding: 12px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .nav-left, .nav-right {
+        justify-content: center;
+        width: 100%;
+    }
+}

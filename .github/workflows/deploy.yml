@@ -1,0 +1,35 @@
+name: Build and Deploy (élan.store)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Setup Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+        cache: 'npm'
+        cache-dependency-path: 'wp-content/plugins/elan-core/package.json'
+
+    - name: Install & Build Frontend
+      run: |
+        cd wp-content/plugins/elan-core
+        npm install
+        npm run build
+
+    - name: Deploy SFTP to Hostinger
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.VPS_IP }}
+        username: ${{ secrets.VPS_USERNAME }}
+        password: ${{ secrets.VPS_PASSWORD }}
+        local-dir: ./wp-content/
+        server-dir: /var/www/html/wp-content/

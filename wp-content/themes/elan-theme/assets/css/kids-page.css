@@ -1,0 +1,188 @@
+/* Kids Section CSS */
+
+/* 1. Hero Section (Playful Pastel Background) */
+.kids-hero-section {
+    background-color: #fcf8f2; /* Soft warm cream pastel background */
+    padding: 80px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+}
+
+.kids-hero-container {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.kids-hero-card {
+    flex: 1.2;
+    text-align: left;
+}
+
+.kids-badge {
+    background-color: #e27d60; /* Cute warm orange badge */
+    color: white;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.kids-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1a2b6d;
+    margin-bottom: 16px;
+}
+
+.kids-hero-subtext {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.kids-hero-btn {
+    display: inline-block;
+    background-color: #2b3a8f;
+    color: white;
+    padding: 12px 36px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.kids-hero-btn:hover {
+    transform: translateY(-2px);
+    background-color: #1c265e;
+}
+
+/* 2. Parents Benefits Grid */
+.kids-benefits-section {
+    padding: 80px 40px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.kids-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #1a2b6d;
+    margin-bottom: 48px;
+}
+
+.kids-benefits-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    flex: 1;
+    padding: 30px 20px;
+    background-color: #fafbfc;
+    border-radius: 8px;
+    border: 1px solid #f0f2f5;
+}
+
+.benefit-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.benefit-card h3 {
+    font-size: 18px;
+    color: #1a2b6d;
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 3. Gender Cards */
+.kids-gender-section {
+    padding: 0 40px 80px 40px;
+    background-color: #ffffff;
+}
+
+.gender-grid {
+    display: flex;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.gender-card {
+    flex: 1;
+    height: 350px;
+    background-color: #e5edf5; /* Fallback pastel color */
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+}
+
+/* Aap chahein toh in cards par custom images add kar sakte hain */
+.girls-card {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+}
+
+.boys-card {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.gender-overlay h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #1a2b6d;
+    margin-bottom: 6px;
+}
+
+.gender-overlay p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.gender-btn {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #1a2b6d;
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.gender-btn:hover {
+    background-color: #1a2b6d;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .kids-hero-container, .kids-benefits-grid, .gender-grid {
+        flex-direction: column;
+    }
+    .kids-hero-section {
+        padding: 40px 20px;
+    }
+}
