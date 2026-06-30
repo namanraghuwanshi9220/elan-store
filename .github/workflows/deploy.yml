@@ -30,13 +30,16 @@ jobs:
         npm run build # Vite compiled dist/ folder generate karega
 
     # 4. Configure SSH Key for secure transfer
-    - name: Setup SSH Key
+    - name: Setup SSH
       run: |
         mkdir -p ~/.ssh
-        echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        ssh-keyscan -p ${{ secrets.VPS_PORT }} -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
 
+        echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_rsa
+
+        chmod 600 ~/.ssh/id_rsa
+    
+        ssh-keyscan -v -H -p "${{ secrets.VPS_PORT }}" "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+    
     # 5. Fast Deployment using Rsync over SSH (Only transfers modified files)
     - name: Deploy to VPS using Rsync
       run: |
