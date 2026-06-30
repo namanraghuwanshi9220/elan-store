@@ -10,7 +10,7 @@ get_header(); ?>
     <div class="kids-hero-container">
         <div class="kids-hero-card">
             <span class="kids-badge">SIZES 2T–18</span>
-            <h1 class="kids-hero-title">Kids clothes, hand-selected by their own Stylist.</h1>
+            <h1 class="kids-hero-title">Kids clothes, hand-selected by their own Stylist. v1</h1>
             <p class="kids-hero-subtext">No subscription required. Try on at home, keep only what you love. Items start at just $10.</p>
             <a href="<?php echo esc_url(site_url('/style-quiz')); ?>" class="kids-hero-btn">Get started</a>
         </div>
