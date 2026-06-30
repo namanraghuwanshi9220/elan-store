@@ -1,35 +1,51 @@
-name: Build and Deploy (élan.store)
+name: Production Deployment (élan.store)
 
 on:
   push:
     branches:
-      - main
+      - main # Sirf main branch par push hone par deploy hoga
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
+    # 1. Checkout repository code
     - name: Checkout Code
       uses: actions/checkout@v3
 
-    - name: Setup Node
+    # 2. Setup Node environment inside GitHub Actions
+    - name: Setup Node.js
       uses: actions/setup-node@v3
       with:
         node-version: 18
         cache: 'npm'
         cache-dependency-path: 'wp-content/plugins/elan-core/package.json'
 
-    - name: Install & Build Frontend
+    # 3. Install React dependencies and compile Vite files
+    - name: Install & Build React Plugin
       run: |
         cd wp-content/plugins/elan-core
         npm install
-        npm run build
+        npm run build # Vite compiled dist/ folder generate karega
 
-    - name: Deploy SFTP to Hostinger
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-      with:
-        server: ${{ secrets.VPS_IP }}
-        username: ${{ secrets.VPS_USERNAME }}
-        password: ${{ secrets.VPS_PASSWORD }}
-        local-dir: ./wp-content/
-        server-dir: /var/www/html/wp-content/
+    # 4. Configure SSH Key for secure transfer
+    - name: Setup SSH Key
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -p ${{ secrets.VPS_PORT }} -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+
+    # 5. Fast Deployment using Rsync over SSH (Only transfers modified files)
+    - name: Deploy to VPS using Rsync
+      run: |
+        rsync -avz -e "ssh -p ${{ secrets.VPS_PORT }}" \
+          --exclude 'node_modules' \
+          --exclude '.git' \
+          --exclude '.github' \
+          --exclude 'docker' \
+          --exclude 'docker-compose.yml' \
+          --exclude '.env' \
+          ./wp-content/ \
+          ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/root/elan-store/wp-content/
