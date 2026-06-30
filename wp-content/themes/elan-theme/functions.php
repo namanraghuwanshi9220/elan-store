@@ -3,9 +3,24 @@
  * Élan Theme Functions and Definitions
  */
 
-// Force site URL to prevent redirect loops
-update_option( 'siteurl', 'http://localhost:8080' );
-update_option( 'home', 'http://localhost:8080' );
+// =========================================================================
+// DYNAMIC ENVIRONMENT DETECTOR (Localhost vs Production Domain)
+// =========================================================================
+if ( isset( $_SERVER['HTTP_HOST'] ) && ( strpos( $_SERVER['HTTP_HOST'], 'localhost' ) !== false || strpos( $_SERVER['HTTP_HOST'], '127.0.0.1' ) !== false ) ) {
+    // 1. LOCAL ENVIRONMENT SETUP
+    update_option( 'siteurl', 'http://localhost:8080' );
+    update_option( 'home', 'http://localhost:8080' );
+} else {
+    // 2. PRODUCTION ENVIRONMENT SETUP (élan.store / Punycode: xn--lan-9la.store)
+    update_option( 'siteurl', 'https://xn--lan-9la.store' );
+    update_option( 'home', 'https://xn--lan-9la.store' );
+}
+
+// Ensure SSL is detected correctly when behind Nginx Reverse Proxy on VPS
+if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+    $_SERVER['HTTPS'] = 'on';
+}
+// =========================================================================
 
 function elan_enqueue_styles() {
     $theme_version = '1.0.0';
