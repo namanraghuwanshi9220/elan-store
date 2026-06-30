@@ -1,19 +1,30 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
+
   build: {
-    outDir: 'dist', // Compiled files yahan jayengi
+    outDir: "dist",
+    emptyOutDir: true,
+    sourcemap: false,
+
     rollupOptions: {
-      // Vite ko batayein ki entry point "src/index.js" hai, index.html nahi
-      input: path.resolve(__dirname, 'src/index.js'), 
+      // React entry point
+      input: path.resolve(__dirname, "src/index.jsx"),
+
       output: {
-        entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
-        assetFileNames: 'assets/[name].[ext]'
-      }
-    }
-  }
+        entryFileNames: "assets/[name].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash].[ext]",
+      },
+    },
+  },
+
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+    },
+  },
 });
