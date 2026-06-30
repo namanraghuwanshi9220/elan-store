@@ -1,4 +1,4 @@
-# Élan Store (Stitch Fix Clone) - Hybrid WordPress + React Platform
+# Élan Store - Hybrid WordPress + React Platform
 
 Welcome to the **Élan Store** repository. This is a high-performance, hybrid subscription commerce platform (inspired by Stitch Fix) built using a WordPress core backend for CMS/WooCommerce, and a modern React.js frontend for interactive elements like the Style Quiz and Member Dashboard.
 
