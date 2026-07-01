@@ -48,6 +48,15 @@ function elan_enqueue_styles() {
         wp_enqueue_style( 'elan-category-style', get_template_directory_uri() . '/assets/css/category-page.css', array(), $theme_version );
     }
 
+      // 6. Load Men's Page CSS & JS (MAPPED TO: templates/page-men.php)
+    if ( is_page_template( 'templates/page-men.php' ) ) {
+        // Enqueue CSS for Men's page
+        wp_enqueue_style( 'elan-men-style', get_template_directory_uri() . '/assets/css/mens-page.css', array(), $theme_version );
+        
+        // Enqueue JS for Men's page animation
+        wp_enqueue_script( 'elan-men-script', get_template_directory_uri() . '/assets/js/mens-page.js', array(), $theme_version, true );
+    }
+
     // Enqueue Common JS (MAPPED TO: assets/js/)
     wp_enqueue_script( 'elan-theme-scripts', get_template_directory_uri() . '/assets/js/theme-scripts.js', array(), $theme_version, true );
 }
