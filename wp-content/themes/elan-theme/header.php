@@ -29,9 +29,9 @@
         <div class="nav-left">
             <!-- Future dynamic links for Women and Men -->
             <a href="<?php echo esc_url( home_url( '/women' ) ); ?>" class="nav-item">Women</a>
-            <a href="<?php echo esc_url( home_url( '/men' ) ); ?>" class="nav-item">Men</a>
+            <a href="<?php echo esc_url( home_url( '/mens' ) ); ?>" class="nav-item">Men's</a>
             <!-- UPDATED: Kids link is now dynamic -->
-            <a href="<?php echo esc_url( home_url( '/kids' ) ); ?>" class="nav-item">Kids</a>
+            <a href="<?php echo esc_url( home_url( '/kids' ) ); ?>" class="nav-item">Kid's</a>
         </div>
 
         <!-- Center: Brand Logo (ÉLAN) -->
