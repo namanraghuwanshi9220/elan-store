@@ -28,6 +28,22 @@ function elan_enqueue_styles() {
     // 1. Load Global Reset & Variables (MAPPED TO: assets/css/global.css)
     wp_enqueue_style( 'elan-global-style', get_template_directory_uri() . '/assets/css/global.css', array(), $theme_version );
 
+
+
+wp_enqueue_style(
+    'elan-footer-style',
+    get_template_directory_uri() . '/assets/css/footer.css',
+    array('elan-global-style'),
+    $theme_version
+);
+
+wp_enqueue_style(
+    'font-awesome',
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+    array(),
+    '6.7.2'
+);
+
     // 2. Load Home page CSS (MAPPED TO: assets/css/home-page.css)
     if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
         wp_enqueue_style( 'elan-home-style', get_template_directory_uri() . '/assets/css/home-page.css', array(), $theme_version );
@@ -56,6 +72,9 @@ function elan_enqueue_styles() {
         // Enqueue JS for Men's page animation
         wp_enqueue_script( 'elan-men-script', get_template_directory_uri() . '/assets/js/mens-page.js', array(), $theme_version, true );
     }
+
+    // 7 footer 
+
 
     // Enqueue Common JS (MAPPED TO: assets/js/)
     wp_enqueue_script( 'elan-theme-scripts', get_template_directory_uri() . '/assets/js/theme-scripts.js', array(), $theme_version, true );

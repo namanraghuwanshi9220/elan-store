@@ -50,4 +50,25 @@ get_header(); ?>
     </div>
 </section>
 
+<section class="hp-banner">
+<div class="hp-banner-main">
+    <div class="hp-banner-content">
+
+        <h2 class="hp-banner-title">
+            Your best style journey starts here.
+        </h2>
+
+        <p class="hp-banner-text">
+            Discover personalized looks for men & women,
+            curated to match your style.
+        </p>
+
+        <a href="<?php echo home_url('/style-quiz'); ?>" class="hp-banner-btn">
+            Take your style quiz
+        </a>
+</div>
+    </div>
+
+</section>
+
 <?php get_footer(); ?>

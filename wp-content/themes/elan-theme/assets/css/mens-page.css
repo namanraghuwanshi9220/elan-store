@@ -859,3 +859,336 @@ justify-content:center;
 }
 
 }
+
+
+/* ==========================================================================
+   ELAN HOW IT WORKS SECTION (SOPHISTICATED EDITORIAL LAYOUT)
+   ========================================================================== */
+
+.elan-how-it-works {
+    background-color: var(--light); /* Warm light background */
+    padding: 120px 0;
+    width: 100%;
+}
+
+.elan-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 8%;
+}
+
+/* --- SECTION HEADER --- */
+.works-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.works-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent); /* Champagne Gold */
+    font-weight: 700;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.works-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.works-subtitle {
+    font-size: 18px;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.works-subtitle .accent-text {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.works-accent-line {
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent);
+    margin: 0 auto 30px auto;
+    border-radius: 2px;
+}
+
+.works-promo {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: -0.5px;
+}
+
+/* --- STEPS GRID --- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 70px;
+}
+
+/* --- CARD STRUCTURE --- */
+.step-card {
+    background: var(--white);
+    border-radius: 28px; /* High rounded aesthetic */
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+}
+
+.step-media-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    margin-bottom: 28px;
+}
+
+.step-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card:hover .step-main-img {
+    transform: scale(1.06);
+}
+
+/* Elegant Floating Numeric Badges */
+.step-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    background: var(--white);
+    border: 1.5px solid var(--accent);
+    color: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* --- FLOATING COMPONENTS (Refined Stitch Fix Upgrades) --- */
+
+/* Badge Step 2: Stylist Curation Glass */
+.curator-floating-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card:hover .curator-floating-badge {
+    transform: translateX(-50%) translateY(-3px);
+}
+
+.badge-spark {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.curator-floating-badge p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    margin: 0;
+    flex: 1;
+}
+
+.heart-icon {
+    color: #e25c5c;
+    font-size: 15px;
+    animation: pulseHeart 1.5s infinite;
+}
+
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Badge Step 3: $20 Off Box */
+.discount-floating-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--accent);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card:hover .discount-floating-badge {
+    transform: translateY(-3px);
+}
+
+.benefit-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #777;
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.discount-floating-badge h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.discount-floating-badge p {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    margin: 0;
+}
+
+/* --- STEP FOOTER CONTENT --- */
+.step-footer {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.step-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(212, 175, 87, 0.08); /* Soft gold tint */
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.step-card:hover .step-icon {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+.step-text h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.step-text p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* --- HORIZONTAL VALUE PROPS BAR --- */
+.value-props-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    border-radius: 40px;
+    padding: 24px 40px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0,0,0,0.03);
+    margin-top: 50px;
+}
+
+.prop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--black);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.prop-item svg {
+    color: var(--accent);
+}
+
+.prop-divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--gray);
+    opacity: 0.3;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .value-props-bar {
+        flex-direction: column;
+        gap: 20px;
+        border-radius: 24px;
+        padding: 30px;
+    }
+    .prop-divider {
+        display: none;
+    }
+    .step-media-container {
+        height: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .elan-how-it-works {
+        padding: 80px 0;
+    }
+    .works-title {
+        font-size: 38px;
+    }
+    .works-subtitle {
+        font-size: 16px;
+    }
+}
