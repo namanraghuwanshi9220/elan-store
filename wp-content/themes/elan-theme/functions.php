@@ -47,7 +47,11 @@ wp_enqueue_style(
     // 2. Load Home page CSS (MAPPED TO: assets/css/home-page.css)
     if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
         wp_enqueue_style( 'elan-home-style', get_template_directory_uri() . '/assets/css/home-page.css', array(), $theme_version );
+           wp_enqueue_script( 'elan-men-script', get_template_directory_uri() . '/assets/js/mens-page.js', array(), $theme_version, true );
     }
+
+    
+        
 
     // 3. Load Kids Page CSS (MAPPED TO: templates/page-kids.php and assets/css/kids-page.css)
     if ( is_page_template( 'templates/page-kids.php' ) ) {

@@ -1,268 +1,259 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-const slides = [
+    const title = document.getElementById("dynamic-quote");
+    const desc = document.getElementById("dynamic-subtext");
+    const image = document.getElementById("dynamic-image");
+    const hero = document.querySelector(".elan-editorial-hero");
+    const dots = document.querySelectorAll(".hero-dot");
 
-{
-title:"I never have time to shop",
-description:"Your stylist handpicks outfits based on your size, lifestyle and budget.",
-image:"https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
-},
+    // Exit if required elements don't exist
+    if (!title || !desc || !image || !hero) {
+        return;
+    }
 
-{
-title:"Upgrade Your Activewear",
-description:"Performance styles curated just for you.",
-image:"https://res.cloudinary.com/nyvax6v5/image/upload/v1782889126/12_24_47_PM_izsexz.png"
-},
+    const slides = [
+        {
+            title: "I never have time to shop",
+            description: "Your stylist handpicks outfits based on your size, lifestyle and budget.",
+            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
+        },
+        {
+            title: "Upgrade Your Activewear",
+            description: "Performance styles curated just for you.",
+            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889126/12_24_47_PM_izsexz.png"
+        },
+        {
+            title: "Sharp Looks For Every Meeting",
+            description: "Professional tailoring delivered to your door.",
+            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889112/ChatGPT_Image_Jul_1_2026_12_24_54_PM_h6v9br.png"
+        },
+        {
+            title: "Weekend Style Made Effortless",
+            description: "Relaxed fits designed for comfort and confidence.",
+            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889109/ChatGPT_Image_Jul_1_2026_12_24_59_PM_fon2yq.png"
+        }
+    ];
 
-{
-title:"Sharp Looks For Every Meeting",
-description:"Professional tailoring delivered to your door.",
-image:"https://res.cloudinary.com/nyvax6v5/image/upload/v1782889112/ChatGPT_Image_Jul_1_2026_12_24_54_PM_h6v9br.png"
-},
+    let current = 0;
+    let timer;
+    let startX = 0;
 
-{
-title:"Weekend Style Made Effortless",
-description:"Relaxed fits designed for comfort and confidence.",
-image:"https://res.cloudinary.com/nyvax6v5/image/upload/v1782889109/ChatGPT_Image_Jul_1_2026_12_24_59_PM_fon2yq.png"
-}
+    // ===========================
+    // PRELOAD IMAGES
+    // ===========================
 
-];
+    slides.forEach(slide => {
+        const img = new Image();
+        img.src = slide.image;
+    });
 
-let current = 0;
-let timer;
+    // ===========================
+    // LETTER ANIMATION
+    // ===========================
 
-const title = document.getElementById("dynamic-quote");
-const desc = document.getElementById("dynamic-subtext");
-const image = document.getElementById("dynamic-image");
-const dots = document.querySelectorAll(".hero-dot");
+    function animateLetters(text) {
 
-/* ===============================
-   PRELOAD IMAGES
-=============================== */
+        title.innerHTML = "";
 
-slides.forEach(slide=>{
+        text.split("").forEach((letter, index) => {
 
-const img = new Image();
-img.src = slide.image;
+            const span = document.createElement("span");
 
-});
+            span.innerHTML = letter === " " ? "&nbsp;" : letter;
+            span.style.animationDelay = `${index * 0.03}s`;
 
-/* ===============================
-   LETTER ANIMATION
-=============================== */
+            title.appendChild(span);
 
-function animateLetters(text){
+        });
 
-title.innerHTML="";
+    }
 
-text.split("").forEach((letter,index)=>{
+    // ===========================
+    // DOT UPDATE
+    // ===========================
 
-const span=document.createElement("span");
+    function updateDots() {
 
-span.innerHTML=letter===" " ? "&nbsp;" : letter;
+        if (!dots.length) return;
 
-span.style.animationDelay=`${index*0.03}s`;
+        dots.forEach(dot => dot.classList.remove("active"));
 
-title.appendChild(span);
+        if (dots[current]) {
+            dots[current].classList.add("active");
+        }
 
-});
+    }
 
-}
+    // ===========================
+    // CHANGE SLIDE
+    // ===========================
 
-/* ===============================
-   CHANGE SLIDE
-=============================== */
+    function changeSlide(index) {
 
-function changeSlide(index){
+        title.classList.add("fade-text");
+        desc.classList.add("fade-text");
+        image.classList.add("fade-image");
 
-title.classList.add("fade-text");
-desc.classList.add("fade-text");
-image.classList.add("fade-image");
+        setTimeout(() => {
 
-setTimeout(()=>{
+            current = index;
 
-current=index;
+            const slide = slides[current];
 
-const slide=slides[current];
+            animateLetters(slide.title);
 
-animateLetters(slide.title);
+            desc.textContent = slide.description;
 
-desc.textContent=slide.description;
+            const next = new Image();
 
-const next=new Image();
+            next.src = slide.image;
 
-next.src=slide.image;
+            next.onload = () => {
 
-next.onload=function(){
+                image.src = next.src;
 
-image.src=next.src;
+                image.classList.remove("fade-image");
+                image.classList.add("show-image");
 
-image.classList.remove("fade-image");
-image.classList.add("show-image");
+                title.classList.remove("fade-text");
+                title.classList.add("show-text");
 
-title.classList.remove("fade-text");
-title.classList.add("show-text");
+                desc.classList.remove("fade-text");
+                desc.classList.add("show-text");
 
-desc.classList.remove("fade-text");
-desc.classList.add("show-text");
+            };
 
-};
+            updateDots();
 
-updateDots();
+        }, 600);
 
-},600);
+    }
 
-}
+    // ===========================
+    // AUTO SLIDER
+    // ===========================
 
-/* ===============================
-   DOTS
-=============================== */
+    function autoSlide() {
 
-function updateDots(){
+        clearInterval(timer);
 
-dots.forEach(dot=>{
+        timer = setInterval(() => {
 
-dot.classList.remove("active");
+            let next = current + 1;
 
-});
+            if (next >= slides.length) {
+                next = 0;
+            }
 
-dots[current].classList.add("active");
+            changeSlide(next);
 
-}
+        }, 5000);
 
-/* ===============================
-   AUTO SLIDER
-=============================== */
+    }
 
-function autoSlide(){
+    // ===========================
+    // DOT CLICK
+    // ===========================
 
-timer=setInterval(()=>{
+    if (dots.length) {
 
-let next=current+1;
+        dots.forEach((dot, index) => {
 
-if(next>=slides.length){
+            dot.addEventListener("click", () => {
 
-next=0;
+                clearInterval(timer);
 
-}
+                changeSlide(index);
 
-changeSlide(next);
+                autoSlide();
 
-},5000);
+            });
 
-}
+        });
 
-/* ===============================
-   DOT CLICK
-=============================== */
+    }
 
-dots.forEach((dot,index)=>{
+    // ===========================
+    // PARALLAX
+    // ===========================
 
-dot.addEventListener("click",()=>{
+    hero.addEventListener("mousemove", (e) => {
 
-clearInterval(timer);
+        const rect = hero.getBoundingClientRect();
 
-changeSlide(index);
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-autoSlide();
+        image.style.transform =
+            `scale(1.08)
+            translate(${x * 25}px,${y * 25}px)
+            rotateY(${x * 8}deg)
+            rotateX(${-y * 6}deg)`;
 
-});
+    });
 
-});
+    hero.addEventListener("mouseleave", () => {
 
-/* ===============================
-   MOUSE PARALLAX
-=============================== */
+        image.style.transform = "scale(1.05)";
 
-const hero=document.querySelector(".elan-editorial-hero");
+    });
 
-hero.addEventListener("mousemove",(e)=>{
+    // ===========================
+    // TOUCH SWIPE
+    // ===========================
 
-const rect=hero.getBoundingClientRect();
+    hero.addEventListener("touchstart", (e) => {
 
-const x=(e.clientX-rect.left)/rect.width-.5;
+        startX = e.touches[0].clientX;
 
-const y=(e.clientY-rect.top)/rect.height-.5;
+    });
 
-image.style.transform=
+    hero.addEventListener("touchend", (e) => {
 
-`scale(1.08)
-translate(${x*25}px,${y*25}px)
-rotateY(${x*8}deg)
-rotateX(${-y*6}deg)`;
+        let endX = e.changedTouches[0].clientX;
 
-});
+        if (startX - endX > 60) {
 
-hero.addEventListener("mouseleave",()=>{
+            let next = current + 1;
 
-image.style.transform="scale(1.05)";
+            if (next >= slides.length) {
+                next = 0;
+            }
 
-});
+            changeSlide(next);
 
-/* ===============================
-   TOUCH SWIPE
-=============================== */
+            autoSlide();
 
-let startX=0;
+        }
 
-hero.addEventListener("touchstart",(e)=>{
+        if (endX - startX > 60) {
 
-startX=e.touches[0].clientX;
+            let prev = current - 1;
 
-});
+            if (prev < 0) {
+                prev = slides.length - 1;
+            }
 
-hero.addEventListener("touchend",(e)=>{
+            changeSlide(prev);
 
-let endX=e.changedTouches[0].clientX;
+            autoSlide();
 
-if(startX-endX>60){
+        }
 
-clearInterval(timer);
+    });
 
-let next=current+1;
+    // ===========================
+    // INITIAL LOAD
+    // ===========================
 
-if(next>=slides.length){
+    animateLetters(slides[0].title);
 
-next=0;
+    desc.textContent = slides[0].description;
 
-}
+    image.src = slides[0].image;
 
-changeSlide(next);
+    updateDots();
 
-autoSlide();
-
-}
-
-if(endX-startX>60){
-
-clearInterval(timer);
-
-let prev=current-1;
-
-if(prev<0){
-
-prev=slides.length-1;
-
-}
-
-changeSlide(prev);
-
-autoSlide();
-
-}
-
-});
-
-/* ===============================
-   INITIAL
-=============================== */
-
-animateLetters(slides[0].title);
-
-desc.textContent=slides[0].description;
-
-updateDots();
-
-autoSlide();
+    autoSlide();
 
 });
