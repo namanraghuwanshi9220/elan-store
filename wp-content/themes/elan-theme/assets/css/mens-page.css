@@ -1,750 +1,809 @@
-/* =====================================================
-   ELAN EDITORIAL HERO
-===================================================== */
-
-:root{
-
-    --black:#11 1111;
-    --white:#ffffff;
-    --gray:#b7b7b7;
-    --light:#f7f7f7;
-    --accent:#d4af37;
-
-    --transition:.5s cubic-bezier(.22,1,.36,1);
-
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #b7b7b7;
+    --light: #ffffff; 
+    --accent: #d4af37;
+    --transition: .7s cubic-bezier(.22,1,.36,1);
 }
 
-*{
+/* ---------- RESET ---------- */
 
-margin:0;
-padding:0;
-box-sizing:border-box;
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-
-font-family:'Plus Jakarta Sans',sans-serif;
-background:#fff;
-overflow-x:hidden;
-
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:#fff;
+    color:var(--black);
+    overflow-x:hidden;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
 }
 
-/* =========================================
-HEADER GAP FIX
-========================================= */
+/* ---------- HEADER ---------- */
 
 .site-header{
-
-position:fixed;
-
-top:0;
-left:0;
-
-width:100%;
-
-z-index:9999;
-
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
 }
+
+/* ---------- PAGE RESET ---------- */
 
 #main-content,
 main,
 .site-main,
 .entry-content{
-
-margin:0!important;
-padding:0!important;
-
+    margin:0 !important;
+    padding:0 !important;
 }
 
-/* =========================================
-FULL HERO
-========================================= */
+/* ---------- HERO ---------- */
 
 .elan-editorial-hero{
 
-position:relative;
+    position:relative;
 
-width:100%;
-height:100vh;
+    width:100%;
 
-overflow:hidden;
+    height:100vh;
 
-background:#000;
+    overflow:hidden;
+
+    background:#000;
+
+    isolation:isolate;
 
 }
 
-/* =========================================
-SLIDER
-========================================= */
+/* ---------- BACKGROUND SLIDER ---------- */
 
 .hero-slider{
 
-position:absolute;
+    position:absolute;
 
-top:0;
-left:0;
+    inset:0;
 
-width:100%;
-height:100%;
+    width:100%;
 
-overflow:hidden;
+    height:100%;
+
+    overflow:hidden;
+
+    z-index:1;
 
 }
 
 .hero-slide{
 
-position:absolute;
+    position:absolute;
 
-width:100%;
-height:100%;
+    inset:0;
 
-opacity:1;
+    width:100%;
+
+    height:100%;
 
 }
 
 .hero-slide img{
 
-position:absolute;
+    position:absolute;
 
-inset:0;
+    inset:0;
 
-width:100%;
-height:100%;
+    width:100%;
 
-object-fit:cover;
+    height:100%;
 
-object-position:center top;   /* top par focus */
+    object-fit:cover;
 
-transition:transform 8s ease;
+    object-position:center top;
+
+    transition:transform 12s cubic-bezier(.22,1,.36,1);
+
+    will-change:transform;
 
 }
 
-
-/* =========================================
-OVERLAY
-========================================= */
+/* ---------- DARK OVERLAY ---------- */
 
 .hero-overlay{
 
-position:absolute;
+    position:absolute;
 
-inset:0;
+    inset:0;
 
-background:
+    background:
+    linear-gradient(
+        90deg,
+        rgba(0,0,0,.72) 0%,
+        rgba(0,0,0,.42) 45%,
+        rgba(0,0,0,.05) 100%
+    );
 
-linear-gradient(
-90deg,
-rgba(0,0,0,.72) 0%,
-rgba(0,0,0,.42) 45%,
-rgba(0,0,0,.05) 100%
-);
-
-z-index:2;
+    z-index:2;
 
 }
 
-/* =========================================
-CONTENT
-========================================= */
+/* ---------- HERO CONTENT ---------- */
 
 .hero-content{
 
-position:absolute;
+    position:absolute;
 
-left:8%;
+    left:8%;
 
-bottom:12%;
+    bottom:12%;
 
-max-width:680px;
+    width:84%;
 
-z-index:5;
+    max-width:920px;
 
-color:#fff;
+    z-index:5;
+
+    color:#fff;
 
 }
 
-/* =========================================
-LABEL
-========================================= */
+/* ---------- SMALL LABEL ---------- */
 
 .hero-label{
 
-display:inline-block;
+    display:inline-flex;
 
-padding:10px 20px;
+    align-items:center;
 
-border:1px solid rgba(255,255,255,.3);
+    justify-content:center;
 
-border-radius:40px;
+    padding:10px 22px;
 
-font-size:13px;
+    border-radius:50px;
 
-font-weight:700;
+    border:1px solid rgba(255,255,255,.28);
 
-letter-spacing:3px;
+    background:rgba(255,255,255,.08);
 
-margin-bottom:25px;
+    backdrop-filter:blur(12px);
 
-backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(12px);
 
-background:rgba(255,255,255,.08);
+    text-transform:uppercase;
 
-text-transform:uppercase;
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    color:#fff;
+
+    margin-bottom:28px;
+
+    opacity:1 !important;
+
+    transform:none !important;
 
 }
 
-/* =========================================
-TITLE
-========================================= */
+/* ---------- CONTENT VISIBILITY ---------- */
+
+.hero-label,
+.hero-buttons{
+
+    opacity:1 !important;
+
+    transform:none !important;
+
+    transition:none !important;
+
+}
 
 .hero-title{
 
-font-family:'Playfair Display',serif;
+    font-family:'Playfair Display',serif;
 
-font-size:clamp(58px,7vw,110px);
+    font-size:clamp(56px,6.5vw,96px);
 
-line-height:.95;
+    line-height:1.05;
 
-font-weight:700;
+    font-weight:700;
 
-letter-spacing:-3px;
+    letter-spacing:-2px;
 
-margin-bottom:28px;
+    max-width:850px;
 
-max-width:700px;
+    margin-bottom:26px;
 
-}
+    color:#fff;
 
-/* Letter Animation */
-
-.hero-title span{
-
-display:inline-block;
-
-opacity:0;
-
-transform:translateY(60px);
-
-animation:letterReveal .7s forwards;
+    text-wrap:balance;
 
 }
 
-@keyframes letterReveal{
 
-to{
+/* ---------- WORD REVEAL ---------- */
 
-opacity:1;
+.hero-title .reveal-word{
 
-transform:translateY(0);
+    display:inline-block;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    transform:translateY(-22px) scale(.97);
+
+    transition:
+
+        opacity 1s cubic-bezier(.22,1,.36,1),
+
+        transform 1s cubic-bezier(.22,1,.36,1);
+
+    will-change:transform,opacity;
 
 }
 
+.show-content .hero-title .reveal-word{
+
+    opacity:1;
+
+    transform:translateY(0) scale(1);
+
 }
 
-/* =========================================
-DESCRIPTION
-========================================= */
+.fade-content .hero-title .reveal-word{
+
+    opacity:0;
+
+    transform:translateY(12px) scale(.98);
+
+    transition:
+
+        opacity .55s ease,
+
+        transform .55s ease;
+
+    transition-delay:0s !important;
+
+}
+
+
+/* ---------- DESCRIPTION ---------- */
 
 .hero-description{
 
-font-size:21px;
+    max-width:560px;
 
-line-height:1.8;
+    margin-bottom:44px;
 
-max-width:560px;
+    font-size:18px;
 
-color:rgba(255,255,255,.82);
+    line-height:1.85;
 
-margin-bottom:45px;
+    color:rgba(255,255,255,.82);
+
+    opacity:0;
+
+    transform:translateY(-18px);
+
+    transition:
+
+        opacity 1s cubic-bezier(.22,1,.36,1),
+
+        transform 1s cubic-bezier(.22,1,.36,1);
 
 }
 
-/* =========================================
-BUTTON
-========================================= */
+.show-content .hero-description{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.fade-content .hero-description{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+    transition:
+
+        opacity .55s ease,
+
+        transform .55s ease;
+
+}
+
+
+/* ---------- BUTTON ---------- */
 
 .hero-btn{
 
-display:inline-flex;
+    display:inline-flex;
 
-align-items:center;
+    align-items:center;
 
-gap:15px;
+    justify-content:center;
 
-padding:18px 40px;
+    gap:15px;
 
-border-radius:50px;
+    padding:18px 40px;
 
-background:#fff;
+    border-radius:999px;
 
-color:#111;
+    background:#fff;
 
-font-weight:700;
+    color:#111;
 
-font-size:17px;
+    text-decoration:none;
 
-text-decoration:none;
+    font-size:17px;
 
-position:relative;
+    font-weight:700;
 
-overflow:hidden;
+    overflow:hidden;
 
-transition:var(--transition);
+    position:relative;
+
+    transition:all .7s cubic-bezier(.22,1,.36,1);
 
 }
+
 
 .hero-btn span{
 
-font-size:22px;
+    font-size:22px;
 
-transition:.35s;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
 
 }
+
 
 .hero-btn:hover{
 
-transform:translateY(-5px);
+    transform:translateY(-3px);
 
-box-shadow:
-
-0 25px 50px rgba(0,0,0,.25);
+    box-shadow:0 20px 45px rgba(0,0,0,.28);
 
 }
+
 
 .hero-btn:hover span{
 
-transform:translateX(8px);
+    transform:translateX(8px);
 
 }
+
 
 .hero-btn::before{
 
-content:"";
+    content:"";
 
-position:absolute;
+    position:absolute;
 
-left:-120%;
+    top:0;
 
-top:0;
+    left:-120%;
 
-width:100%;
-height:100%;
+    width:100%;
 
-background:
+    height:100%;
 
-linear-gradient(
-90deg,
-transparent,
-rgba(255,255,255,.6),
-transparent
-);
+    background:linear-gradient(
 
-transition:1s;
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.55),
+
+        transparent
+
+    );
+
+    transition:left 1.2s ease;
 
 }
+
 
 .hero-btn:hover::before{
 
-left:120%;
+    left:120%;
 
 }
 
-/*=========================================
- SLIDER DOTS
-=========================================*/
+
+/* ---------- NAVIGATION ---------- */
 
 .hero-navigation{
 
-position:absolute;
+    position:absolute;
 
-left:50%;
+    left:50%;
 
-bottom:45px;
+    bottom:42px;
 
-transform:translateX(-50%);
+    transform:translateX(-50%);
 
-display:flex;
+    display:flex;
 
-gap:14px;
+    align-items:center;
 
-z-index:20;
+    gap:14px;
+
+    z-index:30;
 
 }
+
 
 .hero-dot{
 
-width:13px;
-height:13px;
+    width:12px;
 
-border-radius:50%;
+    height:12px;
 
-background:rgba(255,255,255,.35);
+    border-radius:50%;
 
-cursor:pointer;
+    background:rgba(255,255,255,.35);
 
-transition:.4s;
+    cursor:pointer;
+
+    transition:all .6s cubic-bezier(.22,1,.36,1);
 
 }
+
+
+.hero-dot:hover{
+
+    background:rgba(255,255,255,.75);
+
+}
+
 
 .hero-dot.active{
 
-background:#fff;
+    width:34px;
 
-transform:scale(1.45);
+    border-radius:20px;
+
+    background:#fff;
 
 }
 
-/*=========================================
- SCROLL INDICATOR
-=========================================*/
+
+/* ---------- SCROLL INDICATOR ---------- */
 
 .scroll-indicator{
 
-position:absolute;
+    position:absolute;
 
-bottom:35px;
+    right:50px;
 
-right:50px;
+    bottom:34px;
 
-width:34px;
+    width:34px;
 
-height:58px;
+    height:58px;
 
-border:2px solid rgba(255,255,255,.55);
+    border:2px solid rgba(255,255,255,.55);
 
-border-radius:30px;
+    border-radius:30px;
 
-display:flex;
+    display:flex;
 
-justify-content:center;
+    justify-content:center;
 
-padding-top:8px;
+    padding-top:8px;
 
-z-index:20;
+    z-index:30;
 
 }
+
 
 .scroll-indicator span{
 
-width:6px;
+    width:6px;
 
-height:10px;
+    height:10px;
 
-background:#fff;
+    border-radius:20px;
 
-border-radius:20px;
+    background:#fff;
 
-animation:scrollDown 2s infinite;
+    animation:scrollDown 2.4s ease-in-out infinite;
 
 }
+
 
 @keyframes scrollDown{
 
-0%{
+    0%{
 
-opacity:0;
+        opacity:0;
 
-transform:translateY(0);
+        transform:translateY(0);
+
+    }
+
+    30%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translateY(22px);
+
+    }
 
 }
-
-40%{
-
-opacity:1;
-
-}
-
-100%{
-
-opacity:0;
-
-transform:translateY(22px);
-
-}
-
-}
-
-/*=========================================
- BACKGROUND LIGHT EFFECT
-=========================================*/
 
 .elan-editorial-hero::before{
-
-content:"";
-
-position:absolute;
-
-width:550px;
-
-height:550px;
-
-background:rgba(255,255,255,.08);
-
-border-radius:50%;
-
-filter:blur(90px);
-
-left:-180px;
-
-top:-180px;
-
-animation:blobOne 12s infinite ease-in-out;
-
+    content:"";
+    position:absolute;
+    width:560px;
+    height:560px;
+    top:-180px;
+    left:-180px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    filter:blur(90px);
+    animation:blobOne 16s ease-in-out infinite;
+    z-index:1;
+    pointer-events:none;
 }
 
 .elan-editorial-hero::after{
-
-content:"";
-
-position:absolute;
-
-width:650px;
-
-height:650px;
-
-background:rgba(255,255,255,.05);
-
-border-radius:50%;
-
-filter:blur(110px);
-
-right:-250px;
-
-bottom:-250px;
-
-animation:blobTwo 15s infinite ease-in-out;
-
+    content:"";
+    position:absolute;
+    width:680px;
+    height:680px;
+    right:-240px;
+    bottom:-240px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+    filter:blur(110px);
+    animation:blobTwo 20s ease-in-out infinite;
+    z-index:1;
+    pointer-events:none;
 }
 
 @keyframes blobOne{
 
-50%{
+    0%,100%{
+        transform:translate(0,0) scale(1);
+    }
 
-transform:translateY(70px) scale(1.15);
-
-}
+    50%{
+        transform:translate(70px,60px) scale(1.12);
+    }
 
 }
 
 @keyframes blobTwo{
 
-50%{
+    0%,100%{
+        transform:translate(0,0) scale(1);
+    }
 
-transform:translate(-60px,-70px) scale(1.1);
+    50%{
+        transform:translate(-70px,-60px) scale(1.08);
+    }
 
 }
 
-}
 
-/*=========================================
- IMAGE HOVER
-=========================================*/
+/* ---------- HERO IMAGE ---------- */
 
 .hero-slide img{
 
-will-change:transform;
+    will-change:transform;
+    backface-visibility:hidden;
+    transform:translateZ(0);
 
 }
 
 .elan-editorial-hero:hover .hero-slide img{
 
-transform:scale(1.12);
+    transform:scale(1.05);
 
 }
 
-/*=========================================
- IMAGE FADE
-=========================================*/
+
+/* ---------- IMAGE STATES ---------- */
 
 .fade-image{
 
-opacity:0;
-
-transform:scale(1.12);
+    opacity:0;
+    transform:scale(1.08);
 
 }
 
 .show-image{
 
-opacity:1;
-
-transform:scale(1);
-
-}
-
-/*=========================================
- TITLE FADE
-=========================================*/
-
-.fade-text{
-
-opacity:0;
-
-transform:translateY(40px);
-
-transition:.7s;
-
-}
-
-.show-text{
-
-opacity:1;
-
-transform:translateY(0);
+    opacity:1;
+    transform:scale(1);
 
 }
 
 
-/*=========================================
- CATEGORY SECTION
-=========================================*/
+/* ---------- CATEGORY SECTION ---------- */
 
 .hero-categories{
 
-display:grid;
+    display:grid;
 
-grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(4,1fr);
 
-gap:30px;
+    gap:30px;
 
-padding:90px 8%;
+    padding:90px 8%;
 
-background:#fff;
+    background:#fff;
 
 }
 
 .category-card{
 
-height:260px;
+    position:relative;
 
-border-radius:28px;
+    overflow:hidden;
 
-display:flex;
+    display:flex;
 
-align-items:flex-end;
+    align-items:flex-end;
 
-padding:35px;
+    padding:34px;
 
-background:#f6f6f6;
+    height:260px;
 
-transition:.45s;
+    border-radius:28px;
 
-cursor:pointer;
+    background:#f6f6f6;
 
-overflow:hidden;
+    cursor:pointer;
 
-position:relative;
+    transition:
+        transform .7s cubic-bezier(.22,1,.36,1),
+        box-shadow .7s cubic-bezier(.22,1,.36,1);
 
 }
 
 .category-card::before{
 
-content:"";
+    content:"";
 
-position:absolute;
+    position:absolute;
 
-inset:0;
+    inset:0;
 
-background:linear-gradient(
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.35)
+    );
 
-transparent,
+    opacity:0;
 
-rgba(0,0,0,.35)
-
-);
-
-opacity:0;
-
-transition:.45s;
+    transition:opacity .6s ease;
 
 }
 
 .category-card:hover{
 
-transform:translateY(-10px);
+    transform:translateY(-8px);
 
-box-shadow:
-
-0 35px 60px rgba(0,0,0,.12);
+    box-shadow:0 28px 55px rgba(0,0,0,.12);
 
 }
 
 .category-card:hover::before{
 
-opacity:1;
+    opacity:1;
 
 }
 
 .category-card h3{
 
-position:relative;
+    position:relative;
 
-font-size:32px;
+    z-index:2;
 
-font-weight:700;
+    color:#111;
 
-color:#111;
+    font-size:32px;
 
-transition:.4s;
+    font-weight:700;
 
-z-index:2;
+    transition:color .45s ease;
 
 }
 
 .category-card:hover h3{
 
-color:#fff;
+    color:#fff;
 
 }
 
-/*=========================================
- RESPONSIVE
-=========================================*/
 
-@media(max-width:1200px){
+/* ---------- PERFORMANCE ---------- */
+
+.hero-slider,
+.hero-slide,
+.hero-slide img,
+.hero-overlay,
+.hero-content{
+
+    transform:translateZ(0);
+
+    backface-visibility:hidden;
+
+    -webkit-backface-visibility:hidden;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width:1200px){
 
 .hero-content{
 
 left:6%;
-
 bottom:10%;
-
-max-width:560px;
+max-width:620px;
 
 }
 
 .hero-title{
 
-font-size:70px;
+font-size:clamp(46px,5vw,72px);
 
 }
 
 }
 
-@media(max-width:991px){
+
+@media (max-width:991px){
 
 .hero-content{
 
 left:40px;
-
 right:40px;
-
 bottom:70px;
-
-max-width:100%;
+width:auto;
 
 }
 
 .hero-title{
 
-font-size:54px;
+font-size:clamp(34px,5vw,52px);
 
 }
 
 .hero-description{
 
-font-size:18px;
+font-size:16px;
 
 }
 
@@ -762,7 +821,8 @@ display:none;
 
 }
 
-@media(max-width:768px){
+
+@media (max-width:768px){
 
 .elan-editorial-hero{
 
@@ -770,11 +830,19 @@ height:92vh;
 
 }
 
+.hero-content{
+
+left:24px;
+right:24px;
+bottom:60px;
+
+}
+
 .hero-title{
 
-font-size:42px;
+font-size:34px;
 
-line-height:1.05;
+line-height:1.12;
 
 letter-spacing:-1px;
 
@@ -782,9 +850,11 @@ letter-spacing:-1px;
 
 .hero-description{
 
-font-size:16px;
+font-size:15px;
 
 line-height:1.7;
+
+margin-bottom:34px;
 
 }
 
@@ -798,7 +868,7 @@ font-size:15px;
 
 .hero-navigation{
 
-bottom:25px;
+bottom:24px;
 
 }
 
@@ -818,21 +888,14 @@ height:220px;
 
 }
 
-@media(max-width:480px){
+
+@media (max-width:480px){
 
 .hero-content{
 
 left:20px;
-
 right:20px;
-
 bottom:55px;
-
-}
-
-.hero-title{
-
-font-size:34px;
 
 }
 
@@ -842,11 +905,21 @@ font-size:11px;
 
 padding:8px 16px;
 
+letter-spacing:2px;
+
+}
+
+.hero-title{
+
+font-size:28px;
+
 }
 
 .hero-description{
 
-font-size:15px;
+font-size:14px;
+
+line-height:1.6;
 
 }
 
@@ -858,29 +931,53 @@ justify-content:center;
 
 }
 
+.hero-navigation{
+
+gap:10px;
+
 }
 
+.hero-dot{
+
+width:10px;
+height:10px;
+
+}
+
+.hero-dot.active{
+
+width:28px;
+
+}
+
+}
+/* ELAN EDITORIAL HERO STYLESHEET END */
 
 /* ==========================================================================
    ELAN HOW IT WORKS SECTION (SOPHISTICATED EDITORIAL LAYOUT)
    ========================================================================== */
-
 .elan-how-it-works {
-    background-color: var(--light); /* Warm light background */
-    padding: 120px 0;
     width: 100%;
+    background: var(--light);
+    padding: 20px 0 0; 
+    margin: 0;
+    border: 0;
+    display: block;
+    overflow: hidden;
 }
 
-.elan-container {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 8%;
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 0; 
 }
 
 /* --- SECTION HEADER --- */
 .works-header {
     text-align: center;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
 }
 
 .works-tag {
@@ -964,11 +1061,15 @@ justify-content:center;
 }
 
 .step-main-img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    object-fit: contain;
+    object-position: center;
+    background: #f8f8f8;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 
 .step-card:hover .step-main-img {
     transform: scale(1.06);
@@ -994,6 +1095,183 @@ justify-content:center;
     font-size: 16px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
 }
+
+
+
+/* ELAN WHAT YOU GET SECTION START */
+.elan-what-you-get-section {
+    background: #FFFFFF;
+    padding: 0 0 80px;
+    overflow: hidden;
+}
+.elan-props-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FAF8F5;
+    border-radius: 50px;
+    padding: 16px 40px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    border: 1px solid rgba(232, 224, 216, 0.4);
+}
+.elan-prop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1B2646;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+}
+.elan-prop-item svg {
+    width: 22px;
+    height: 22px;
+    stroke: #1B2646;
+    stroke-width: 1.5;
+}
+.elan-prop-divider {
+    width: 1px;
+    height: 24px;
+    background-color: #E8E0D8;
+}
+.elan-why-grid {
+    display: grid;
+    grid-template-columns: 28% 72%;
+    gap: clamp(30px, 3.5vw, 60px);
+    align-items: center;
+    width: min(1440px, 94%);
+    margin: 0 auto;
+}
+.elan-why-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.elan-why-tag {
+    display: block;
+    margin-bottom: 12px;
+    color: #C6942E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.elan-why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 3.8vw, 48px);
+    line-height: 1.1;
+    font-weight: 700;
+    color: #1B2646;
+    margin-bottom: 16px;
+}
+.elan-why-desc {
+    color: #555555;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 280px;
+}
+.elan-why-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 48px;
+    background: #0F1D3F;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(15, 29, 63, 0.12);
+}
+.elan-why-btn:hover {
+    transform: translateY(-2px);
+    background: #081127;
+    box-shadow: 0 12px 28px rgba(15, 29, 63, 0.2);
+}
+.elan-why-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.elan-get-item {
+    text-align: center;
+}
+.elan-get-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #F4ECE3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+}
+.elan-get-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke: #1B2646;
+    stroke-width: 1.3;
+}
+.elan-get-item-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1B2646;
+    margin-bottom: 10px;
+}
+.elan-get-item-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    color: #555555;
+    line-height: 1.55;
+    max-width: 210px;
+    margin: 0 auto;
+}
+@media(max-width: 1100px) {
+    .elan-why-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .elan-why-info {
+        text-align: center;
+        align-items: center;
+    }
+    .elan-why-info p {
+        max-width: 100%;
+    }
+    .elan-props-bar {
+        flex-direction: column;
+        gap: 15px;
+        border-radius: 20px;
+        padding: 24px;
+    }
+    .elan-props-divider {
+        display: none;
+    }
+}
+@media(max-width: 768px) {
+    .elan-why-items {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+@media(max-width: 480px) {
+    .elan-why-items {
+        grid-template-columns: 1fr;
+    }
+    .elan-why-info h2 {
+        font-size: 32px;
+    }
+}
+/* ELAN WHAT YOU GET SECTION END */
 
 /* --- FLOATING COMPONENTS (Refined Stitch Fix Upgrades) --- */
 
@@ -1087,108 +1365,4 @@ justify-content:center;
     font-weight: 500;
     color: var(--black);
     margin: 0;
-}
-
-/* --- STEP FOOTER CONTENT --- */
-.step-footer {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-}
-
-.step-icon {
-    width: 48px;
-    height: 48px;
-    background-color: rgba(212, 175, 87, 0.08); /* Soft gold tint */
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent);
-    flex-shrink: 0;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.step-card:hover .step-icon {
-    background-color: var(--accent);
-    color: var(--white);
-}
-
-.step-text h4 {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--black);
-    margin-bottom: 8px;
-    letter-spacing: -0.3px;
-}
-
-.step-text p {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.6;
-}
-
-/* --- HORIZONTAL VALUE PROPS BAR --- */
-.value-props-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--white);
-    border-radius: 40px;
-    padding: 24px 40px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.02);
-    border: 1px solid rgba(0,0,0,0.03);
-    margin-top: 50px;
-}
-
-.prop-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--black);
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.prop-item svg {
-    color: var(--accent);
-}
-
-.prop-divider {
-    width: 1px;
-    height: 20px;
-    background-color: var(--gray);
-    opacity: 0.3;
-}
-
-/* --- RESPONSIVE ADJUSTMENTS --- */
-@media (max-width: 1024px) {
-    .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-    .value-props-bar {
-        flex-direction: column;
-        gap: 20px;
-        border-radius: 24px;
-        padding: 30px;
-    }
-    .prop-divider {
-        display: none;
-    }
-    .step-media-container {
-        height: 320px;
-    }
-}
-
-@media (max-width: 768px) {
-    .elan-how-it-works {
-        padding: 80px 0;
-    }
-    .works-title {
-        font-size: 38px;
-    }
-    .works-subtitle {
-        font-size: 16px;
-    }
 }

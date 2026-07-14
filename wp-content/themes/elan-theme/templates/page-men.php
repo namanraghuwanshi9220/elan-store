@@ -217,36 +217,109 @@ get_header();
 
         </div>
 
-        <!-- Luxury Value Props Footer Bar -->
-        <div class="value-props-bar">
-            <div class="prop-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    </div>
+</section>
+
+<!-- ELAN WHAT YOU GET SECTION START -------------------------------->
+
+<section class="elan-what-you-get-section">
+    <div class="elan-container">
+
+        <!-- Top Value Props Bar -->
+        <div class="elan-props-bar">
+            <div class="elan-prop-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
                     <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                     <circle cx="5.5" cy="18.5" r="2.5"></circle>
                     <circle cx="18.5" cy="18.5" r="2.5"></circle>
                 </svg>
-                <span>Free shipping & returns</span>
+                <span>Free shipping &amp; returns</span>
             </div>
-            
-            <div class="prop-divider"></div>
-            
-            <div class="prop-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <div class="elan-prop-divider"></div>
+            <div class="elan-prop-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
                 <span>Try at home</span>
             </div>
-            
-            <div class="prop-divider"></div>
-            
-            <div class="prop-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <div class="elan-prop-divider"></div>
+            <div class="elan-prop-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                 </svg>
                 <span>Only pay for what you keep</span>
             </div>
+        </div>
+
+        <!-- Main Content Split Grid -->
+        <div class="elan-why-grid">
+            
+            <!-- Left Info Block -->
+            <div class="elan-why-info">
+                <span class="elan-why-tag">Curated For You</span>
+                <h2 class="elan-why-title">What You Get</h2>
+                <p class="elan-why-desc">Handpicked pieces. Perfect fits. Personalized for your life.</p>
+                <a href="<?php echo esc_url(site_url('/style-quiz')); ?>" class="elan-why-btn">Take your style quiz</a>
+            </div>
+
+            <!-- Right 4-Column Grid -->
+            <div class="elan-why-items">
+                
+                <!-- Item 1 -->
+                <div class="elan-get-item">
+                    <div class="elan-get-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="7" r="4"></circle>
+                            <path d="M5.5 21c0-4 3.5-7 6.5-7s6.5 3 6.5 7"></path>
+                        </svg>
+                    </div>
+                    <h4 class="elan-get-item-title">Handpicked Outfits</h4>
+                    <p class="elan-get-item-text">Pieces chosen just for your style, fit &amp; preferences.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="elan-get-item">
+                    <div class="elan-get-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3H9L7.5 5.5H4v4h2v11.5h12V9.5h2v-4h-3.5L15 3z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="elan-get-item-title">Perfect Fit</h4>
+                    <p class="elan-get-item-text">Sizes and fits selected that actually work for you.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="elan-get-item">
+                    <div class="elan-get-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h4 class="elan-get-item-title">Try at Home</h4>
+                    <p class="elan-get-item-text">Try everything at home. Keep what you love.</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="elan-get-item">
+                    <div class="elan-get-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 0 1 15-6.7L18 8"></path>
+                            <path d="M16 3h4v4"></path>
+                            <path d="M21 12a9 9 0 0 1-15 6.7L6 16"></path>
+                            <path d="M8 21H4v-4"></path>
+                        </svg>
+                    </div>
+                    <h4 class="elan-get-item-title">Easy Returns</h4>
+                    <p class="elan-get-item-text">Free returns. No hassle, no hidden fees.</p>
+                </div>
+
+            </div>
+
         </div>
 
     </div>

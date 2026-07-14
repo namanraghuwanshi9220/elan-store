@@ -1,13 +1,13 @@
+/* ELAN HERO JS START */
 document.addEventListener("DOMContentLoaded", () => {
-
     const title = document.getElementById("dynamic-quote");
     const desc = document.getElementById("dynamic-subtext");
     const image = document.getElementById("dynamic-image");
     const hero = document.querySelector(".elan-editorial-hero");
     const dots = document.querySelectorAll(".hero-dot");
+    const heroContent = document.querySelector(".hero-content");
 
-    // Exit if required elements don't exist
-    if (!title || !desc || !image || !hero) {
+    if (!title || !desc || !image || !hero || !heroContent) {
         return;
     }
 
@@ -38,222 +38,112 @@ document.addEventListener("DOMContentLoaded", () => {
     let timer;
     let startX = 0;
 
-    // ===========================
-    // PRELOAD IMAGES
-    // ===========================
-
     slides.forEach(slide => {
         const img = new Image();
         img.src = slide.image;
     });
 
-    // ===========================
-    // LETTER ANIMATION
-    // ===========================
-
-    function animateLetters(text) {
-
-        title.innerHTML = "";
-
-        text.split("").forEach((letter, index) => {
-
-            const span = document.createElement("span");
-
-            span.innerHTML = letter === " " ? "&nbsp;" : letter;
-            span.style.animationDelay = `${index * 0.03}s`;
-
-            title.appendChild(span);
-
-        });
-
-    }
-
-    // ===========================
-    // DOT UPDATE
-    // ===========================
-
     function updateDots() {
-
         if (!dots.length) return;
-
         dots.forEach(dot => dot.classList.remove("active"));
-
         if (dots[current]) {
             dots[current].classList.add("active");
         }
-
     }
 
-    // ===========================
-    // CHANGE SLIDE
-    // ===========================
-
     function changeSlide(index) {
-
-        title.classList.add("fade-text");
-        desc.classList.add("fade-text");
+        heroContent.classList.remove("show-content");
+        heroContent.classList.add("fade-content");
         image.classList.add("fade-image");
 
         setTimeout(() => {
-
             current = index;
-
             const slide = slides[current];
 
-            animateLetters(slide.title);
-
+            title.textContent = slide.title;
             desc.textContent = slide.description;
 
             const next = new Image();
-
             next.src = slide.image;
 
             next.onload = () => {
-
                 image.src = next.src;
-
                 image.classList.remove("fade-image");
                 image.classList.add("show-image");
 
-                title.classList.remove("fade-text");
-                title.classList.add("show-text");
-
-                desc.classList.remove("fade-text");
-                desc.classList.add("show-text");
-
+                heroContent.classList.remove("fade-content");
+                heroContent.classList.add("show-content");
             };
 
             updateDots();
-
         }, 600);
-
     }
 
-    // ===========================
-    // AUTO SLIDER
-    // ===========================
-
     function autoSlide() {
-
         clearInterval(timer);
-
         timer = setInterval(() => {
-
             let next = current + 1;
-
             if (next >= slides.length) {
                 next = 0;
             }
-
             changeSlide(next);
-
         }, 5000);
-
     }
-
-    // ===========================
-    // DOT CLICK
-    // ===========================
 
     if (dots.length) {
-
         dots.forEach((dot, index) => {
-
             dot.addEventListener("click", () => {
-
                 clearInterval(timer);
-
                 changeSlide(index);
-
                 autoSlide();
-
             });
-
         });
-
     }
 
-    // ===========================
-    // PARALLAX
-    // ===========================
-
     hero.addEventListener("mousemove", (e) => {
-
         const rect = hero.getBoundingClientRect();
-
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-        image.style.transform =
-            `scale(1.08)
-            translate(${x * 25}px,${y * 25}px)
-            rotateY(${x * 8}deg)
-            rotateX(${-y * 6}deg)`;
-
+        image.style.transform = `scale(1.08) translate(${x * 25}px,${y * 25}px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
     });
 
     hero.addEventListener("mouseleave", () => {
-
         image.style.transform = "scale(1.05)";
-
     });
 
-    // ===========================
-    // TOUCH SWIPE
-    // ===========================
-
     hero.addEventListener("touchstart", (e) => {
-
         startX = e.touches[0].clientX;
-
     });
 
     hero.addEventListener("touchend", (e) => {
-
         let endX = e.changedTouches[0].clientX;
-
         if (startX - endX > 60) {
-
             let next = current + 1;
-
             if (next >= slides.length) {
                 next = 0;
             }
-
             changeSlide(next);
-
             autoSlide();
-
         }
-
         if (endX - startX > 60) {
-
             let prev = current - 1;
-
             if (prev < 0) {
                 prev = slides.length - 1;
             }
-
             changeSlide(prev);
-
             autoSlide();
-
         }
-
     });
 
-    // ===========================
-    // INITIAL LOAD
-    // ===========================
-
-    animateLetters(slides[0].title);
-
+    title.textContent = slides[0].title;
     desc.textContent = slides[0].description;
-
     image.src = slides[0].image;
-
     updateDots();
 
-    autoSlide();
+    setTimeout(() => {
+        heroContent.classList.add("show-content");
+    }, 100);
 
+    autoSlide();
 });
+/* ELAN HERO JS END */
