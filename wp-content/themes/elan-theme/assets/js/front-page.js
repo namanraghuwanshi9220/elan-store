@@ -1,435 +1,310 @@
 document.addEventListener("DOMContentLoaded", () => {
+    
+    const SCRIPT_VERSION = "1.0.1"; 
+    const storedVersion = localStorage.getItem("app_js_version");
 
-    const title = document.getElementById("dynamic-quote");
-    const desc = document.getElementById("dynamic-subtext");
-    const image = document.getElementById("dynamic-image");
-    const hero = document.querySelector(".elan-editorial-hero");
-    const dots = document.querySelectorAll(".hero-dot");
-
-    // Exit if required elements don't exist
-    if (!title || !desc || !image || !hero) {
-        return;
+    if (storedVersion !== SCRIPT_VERSION) {
+        localStorage.clear();
+        sessionStorage.clear();
+        localStorage.setItem("app_js_version", SCRIPT_VERSION);
+        
+    
+        const url = new URL(window.location.href);
+        url.searchParams.set("t", Date.now());
+        window.location.replace(url.toString());
+        return; 
     }
 
-    const slides = [
-        {
-            title: "I never have time to shop",
-            description: "Your stylist handpicks outfits based on your size, lifestyle and budget.",
-            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
-        },
-        {
-            title: "Upgrade Your Activewear",
-            description: "Performance styles curated just for you.",
-            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889126/12_24_47_PM_izsexz.png"
-        },
-        {
-            title: "Sharp Looks For Every Meeting",
-            description: "Professional tailoring delivered to your door.",
-            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889112/ChatGPT_Image_Jul_1_2026_12_24_54_PM_h6v9br.png"
-        },
-        {
-            title: "Weekend Style Made Effortless",
-            description: "Relaxed fits designed for comfort and confidence.",
-            image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889109/ChatGPT_Image_Jul_1_2026_12_24_59_PM_fon2yq.png"
-        }
-    ];
+    // ==========================================================
+    // 1. (HERO SLIDER)
+    // ==========================================================
+    const heroTitle = document.getElementById("dynamic-quote");
+    const heroDesc = document.getElementById("dynamic-subtext");
+    const heroImage = document.getElementById("dynamic-image");
+    const heroContainer = document.querySelector(".elan-editorial-hero");
+    const heroDots = document.querySelectorAll(".hero-dot");
 
-    let current = 0;
-    let timer;
-    let startX = 0;
+    if (heroTitle && heroDesc && heroImage && heroContainer) {
+        const heroSlides = [
+            {
+                title: "I never have time to shop",
+                description: "Your stylist handpicks outfits based on your size, lifestyle and budget.",
+                image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
+            },
+            {
+                title: "Upgrade Your Activewear",
+                description: "Performance styles curated just for you.",
+                image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889126/12_24_47_PM_izsexz.png"
+            },
+            {
+                title: "Sharp Looks For Every Meeting",
+                description: "Professional tailoring delivered to your door.",
+                image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889112/ChatGPT_Image_Jul_1_2026_12_24_54_PM_h6v9br.png"
+            },
+            {
+                title: "Weekend Style Made Effortless",
+                description: "Relaxed fits designed for comfort and confidence.",
+                image: "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889109/ChatGPT_Image_Jul_1_2026_12_24_59_PM_fon2yq.png"
+            }
+        ];
 
-    // ===========================
-    // PRELOAD IMAGES
-    // ===========================
+        let currentHeroIndex = 0;
+        let heroTimer;
+        let startTouchX = 0;
 
-    slides.forEach(slide => {
-        const img = new Image();
-        img.src = slide.image;
-    });
-
-    // ===========================
-    // LETTER ANIMATION
-    // ===========================
-
-    function animateLetters(text) {
-
-        title.innerHTML = "";
-
-        text.split("").forEach((letter, index) => {
-
-            const span = document.createElement("span");
-
-            span.innerHTML = letter === " " ? "&nbsp;" : letter;
-            span.style.animationDelay = `${index * 0.03}s`;
-
-            title.appendChild(span);
-
+      
+        heroSlides.forEach(slide => {
+            const img = new Image();
+            img.src = `${slide.image}?v=${SCRIPT_VERSION}`;
         });
 
-    }
+      
+        function animateLetters(text) {
+            heroTitle.innerHTML = "";
+            const fragment = document.createDocumentFragment();
 
-    // ===========================
-    // DOT UPDATE
-    // ===========================
-
-    function updateDots() {
-
-        if (!dots.length) return;
-
-        dots.forEach(dot => dot.classList.remove("active"));
-
-        if (dots[current]) {
-            dots[current].classList.add("active");
-        }
-
-    }
-
-    // ===========================
-    // CHANGE SLIDE
-    // ===========================
-
-    function changeSlide(index) {
-
-        title.classList.add("fade-text");
-        desc.classList.add("fade-text");
-        image.classList.add("fade-image");
-
-        setTimeout(() => {
-
-            current = index;
-
-            const slide = slides[current];
-
-            animateLetters(slide.title);
-
-            desc.textContent = slide.description;
-
-            const next = new Image();
-
-            next.src = slide.image;
-
-            next.onload = () => {
-
-                image.src = next.src;
-
-                image.classList.remove("fade-image");
-                image.classList.add("show-image");
-
-                title.classList.remove("fade-text");
-                title.classList.add("show-text");
-
-                desc.classList.remove("fade-text");
-                desc.classList.add("show-text");
-
-            };
-
-            updateDots();
-
-        }, 600);
-
-    }
-
-    // ===========================
-    // AUTO SLIDER
-    // ===========================
-
-    function autoSlide() {
-
-        clearInterval(timer);
-
-        timer = setInterval(() => {
-
-            let next = current + 1;
-
-            if (next >= slides.length) {
-                next = 0;
-            }
-
-            changeSlide(next);
-
-        }, 5000);
-
-    }
-
-    // ===========================
-    // DOT CLICK
-    // ===========================
-
-    if (dots.length) {
-
-        dots.forEach((dot, index) => {
-
-            dot.addEventListener("click", () => {
-
-                clearInterval(timer);
-
-                changeSlide(index);
-
-                autoSlide();
-
+            [...text].forEach((letter, index) => {
+                const span = document.createElement("span");
+                span.innerHTML = letter === " " ? "&nbsp;" : letter;
+                span.style.animationDelay = `${index * 0.03}s`;
+                fragment.appendChild(span);
             });
 
+            heroTitle.appendChild(fragment);
+        }
+
+      
+        function updateHeroDots() {
+            if (!heroDots.length) return;
+            heroDots.forEach((dot, idx) => {
+                dot.classList.toggle("active", idx === currentHeroIndex);
+            });
+        }
+
+        function changeHeroSlide(index) {
+            heroTitle.classList.add("fade-text");
+            heroDesc.classList.add("fade-text");
+            heroImage.classList.add("fade-image");
+
+            setTimeout(() => {
+                currentHeroIndex = index;
+                const slide = heroSlides[currentHeroIndex];
+
+                animateLetters(slide.title);
+                heroDesc.textContent = slide.description;
+
+                const nextImg = new Image();
+                nextImg.src = `${slide.image}?v=${SCRIPT_VERSION}`;
+
+                nextImg.onload = () => {
+                    heroImage.src = nextImg.src;
+                    heroImage.classList.remove("fade-image");
+                    heroImage.classList.add("show-image");
+
+                    heroTitle.classList.remove("fade-text");
+                    heroTitle.classList.add("show-text");
+
+                    heroDesc.classList.remove("fade-text");
+                    heroDesc.classList.add("show-text");
+                };
+
+                updateHeroDots();
+            }, 600);
+        }
+      function startAutoSlide() {
+            clearInterval(heroTimer);
+            heroTimer = setInterval(() => {
+                const nextIndex = (currentHeroIndex + 1) % heroSlides.length;
+                changeHeroSlide(nextIndex);
+            }, 5000);
+        }
+
+        if (heroDots.length) {
+            heroDots.forEach((dot, index) => {
+                dot.addEventListener("click", () => {
+                    clearInterval(heroTimer);
+                    changeHeroSlide(index);
+                    startAutoSlide();
+                });
+            });
+        }
+
+        let isMoving = false;
+        heroContainer.addEventListener("mousemove", (e) => {
+            if (!isMoving) {
+                window.requestAnimationFrame(() => {
+                    const rect = heroContainer.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                    heroImage.style.transform = `scale(1.08) translate(${x * 25}px, ${y * 25}px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+                    isMoving = false;
+                });
+                isMoving = true;
+            }
         });
 
+        heroContainer.addEventListener("mouseleave", () => {
+            heroImage.style.transform = "scale(1.05)";
+        });
+
+
+        heroContainer.addEventListener("touchstart", (e) => {
+            startTouchX = e.touches[0].clientX;
+        });
+
+        heroContainer.addEventListener("touchend", (e) => {
+            const endTouchX = e.changedTouches[0].clientX;
+            const diffX = startTouchX - endTouchX;
+
+            if (Math.abs(diffX) > 60) {
+                let targetIndex;
+                if (diffX > 0) {
+                    targetIndex = (currentHeroIndex + 1) % heroSlides.length;
+                } else {
+                    targetIndex = (currentHeroIndex - 1 + heroSlides.length) % heroSlides.length;
+                }
+                changeHeroSlide(targetIndex);
+                startAutoSlide();
+            }
+        });
+
+   
+        animateLetters(heroSlides[0].title);
+        heroDesc.textContent = heroSlides[0].description;
+        heroImage.src = `${heroSlides[0].image}?v=${SCRIPT_VERSION}`;
+        updateHeroDots();
+        startAutoSlide();
     }
 
-    // ===========================
-    // PARALLAX
-    // ===========================
+    // ==========================================================
+    // 2. (MOBILE STEPS SLIDER)
+    // ==========================================================
+    if (window.innerWidth <= 991) {
+        const stepsSlider = document.querySelector(".steps-slider-mobile");
+        const stepCards = document.querySelectorAll(".step-card");
 
-    hero.addEventListener("mousemove", (e) => {
+        if (stepsSlider && stepCards.length > 0) {
+            const dotsContainer = document.createElement("div");
+            dotsContainer.className = "steps-slider-dots";
 
-        const rect = hero.getBoundingClientRect();
+            stepCards.forEach((_, index) => {
+                const dot = document.createElement("span");
+                if (index === 0) dot.classList.add("active");
+                dotsContainer.appendChild(dot);
+            });
 
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
+            stepsSlider.after(dotsContainer);
+            const allStepDots = dotsContainer.querySelectorAll("span");
 
-        image.style.transform =
-            `scale(1.08)
-            translate(${x * 25}px,${y * 25}px)
-            rotateY(${x * 8}deg)
-            rotateX(${-y * 6}deg)`;
+            //  (Better FPS on mobile scroll)
+            let isScrolling = false;
+            stepsSlider.addEventListener("scroll", () => {
+                if (!isScrolling) {
+                    window.requestAnimationFrame(() => {
+                        let activeIndex = 0;
+                        stepCards.forEach((card, i) => {
+                            const rect = card.getBoundingClientRect();
+                            if (rect.left < 150) {
+                                activeIndex = i;
+                            }
+                        });
 
-    });
-
-    hero.addEventListener("mouseleave", () => {
-
-        image.style.transform = "scale(1.05)";
-
-    });
-
-    // ===========================
-    // TOUCH SWIPE
-    // ===========================
-
-    hero.addEventListener("touchstart", (e) => {
-
-        startX = e.touches[0].clientX;
-
-    });
-
-    hero.addEventListener("touchend", (e) => {
-
-        let endX = e.changedTouches[0].clientX;
-
-        if (startX - endX > 60) {
-
-            let next = current + 1;
-
-            if (next >= slides.length) {
-                next = 0;
-            }
-
-            changeSlide(next);
-
-            autoSlide();
-
+                        allStepDots.forEach((dot, idx) => {
+                            dot.classList.toggle("active", idx === activeIndex);
+                        });
+                        isScrolling = false;
+                    });
+                    isScrolling = true;
+                }
+            });
         }
-
-        if (endX - startX > 60) {
-
-            let prev = current - 1;
-
-            if (prev < 0) {
-                prev = slides.length - 1;
-            }
-
-            changeSlide(prev);
-
-            autoSlide();
-
-        }
-
-    });
-
-    // ===========================
-    // INITIAL LOAD
-    // ===========================
-
-    animateLetters(slides[0].title);
-
-    desc.textContent = slides[0].description;
-
-    image.src = slides[0].image;
-
-    updateDots();
-
-    autoSlide();
-
-});
-
-
-// How it works mobile view js ---------------------------------------------------------->
-
-document.addEventListener("DOMContentLoaded",function(){
-
-if(window.innerWidth>991) return;
-
-const slider=document.querySelector(".steps-slider-mobile");
-
-const cards=document.querySelectorAll(".step-card");
-
-if(!slider || cards.length===0) return;
-
-const dots=document.createElement("div");
-
-dots.className="steps-slider-dots";
-
-cards.forEach((card,index)=>{
-
-const dot=document.createElement("span");
-
-if(index===0) dot.classList.add("active");
-
-dots.appendChild(dot);
-
-});
-
-slider.after(dots);
-
-const allDots=dots.querySelectorAll("span");
-
-slider.addEventListener("scroll",()=>{
-
-let active=0;
-
-cards.forEach((card,i)=>{
-
-const rect=card.getBoundingClientRect();
-
-if(rect.left<150) active=i;
-
-});
-
-allDots.forEach(dot=>dot.classList.remove("active"));
-
-if(allDots[active]){
-
-allDots[active].classList.add("active");
-
-}
-
-});
-
-});
-// How it works mobile view js End here ------------------------------------------------->
-
-
-// loved by thousend and FAQ section -------------------------->>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const title = document.getElementById("hero-title");
-    const desc = document.getElementById("hero-description");
-
-    if (!title || !desc) return;
-
-    const slides = [
-
-        {
-            title: "Discover outfits made just for you",
-            desc: "Tell us your style, size, and preferences, and we'll recommend looks you'll love."
-        },
-
-        {
-            title: " 'Never know what to wear?' ",
-            desc: "We'll help you build outfits you'll actually enjoy wearing."
-        },
-
-        {
-            title: "Shopping made effortless",
-            desc: "Answer a few questions and let our stylists do the rest."
-        },
-
-        {
-            title: "Love every delivery",
-            desc: "Keep what you love and send back the rest."
-        }
-
-    ];
-
-    let current = 0;
-
-    function changeSlide() {
-
-        title.classList.add("hero-exit");
-        desc.classList.add("hero-exit");
-
-        setTimeout(function () {
-
-            current = (current + 1) % slides.length;
-
-            title.textContent = slides[current].title;
-            desc.textContent = slides[current].desc;
-
-            title.classList.remove("hero-exit");
-            desc.classList.remove("hero-exit");
-
-            title.classList.add("hero-enter");
-            desc.classList.add("hero-enter");
-
-            setTimeout(function () {
-
-                title.classList.remove("hero-enter");
-                desc.classList.remove("hero-enter");
-
-            }, 600);
-
-        }, 300);
-
     }
 
-    setInterval(changeSlide, 3500);
+    // ==========================================================
+    // 3. (LOVED BY THOUSANDS)
+    // ==========================================================
+    const lovedTitle = document.getElementById("hero-title");
+    const lovedDesc = document.getElementById("hero-description");
 
-});
+    if (lovedTitle && lovedDesc) {
+        const lovedSlides = [
+            {
+                title: "Discover outfits made just for you",
+                desc: "Tell us your style, size, and preferences, and we'll recommend looks you'll love."
+            },
+            {
+                title: " 'Never know what to wear?' ",
+                desc: "We'll help you build outfits you'll actually enjoy wearing."
+            },
+            {
+                title: "Shopping made effortless",
+                desc: "Answer a few questions and let our stylists do the rest."
+            },
+            {
+                title: "Love every delivery",
+                desc: "Keep what you love and send back the rest."
+            }
+        ];
 
-/* ==========================================================
-                    FAQ ACCORDION
-========================================================== */
+        let currentLovedIndex = 0;
 
-document.addEventListener("DOMContentLoaded", function () {
+        function changeLovedSlide() {
+            lovedTitle.classList.add("hero-exit");
+            lovedDesc.classList.add("hero-exit");
 
+            setTimeout(() => {
+                currentLovedIndex = (currentLovedIndex + 1) % lovedSlides.length;
+
+                lovedTitle.textContent = lovedSlides[currentLovedIndex].title;
+                lovedDesc.textContent = lovedSlides[currentLovedIndex].desc;
+
+                lovedTitle.classList.remove("hero-exit");
+                lovedDesc.classList.remove("hero-exit");
+
+                lovedTitle.classList.add("hero-enter");
+                lovedDesc.classList.add("hero-enter");
+
+                setTimeout(() => {
+                    lovedTitle.classList.remove("hero-enter");
+                    lovedDesc.classList.remove("hero-enter");
+                }, 600);
+
+            }, 300);
+        }
+
+        setInterval(changeLovedSlide, 3500);
+    }
+
+    // ==========================================================
+    // 4. FAQ  (FAQ ACCORDION)
+    // ==========================================================
     const faqQuestions = document.querySelectorAll(".faq-question");
 
-    faqQuestions.forEach(function (question) {
+    if (faqQuestions.length) {
+        faqQuestions.forEach(question => {
+            question.addEventListener("click", function () {
+                const currentItem = this.parentElement;
+                const currentAnswer = currentItem.querySelector(".faq-answer");
+                const isCurrentlyActive = currentItem.classList.contains("active");
 
-        question.addEventListener("click", function () {
+                // अन्य सभी FAQs को बंद करें
+                document.querySelectorAll(".faq-item").forEach(item => {
+                    if (item !== currentItem) {
+                        item.classList.remove("active");
+                        const answer = item.querySelector(".faq-answer");
+                        if (answer) answer.style.display = "none";
+                    }
+                });
 
-            const currentItem = this.parentElement;
-            const currentAnswer = currentItem.querySelector(".faq-answer");
-
-            // Close all other FAQs
-            document.querySelectorAll(".faq-item").forEach(function (item) {
-
-                if (item !== currentItem) {
-
-                    item.classList.remove("active");
-
-                    const answer = item.querySelector(".faq-answer");
-
-                    answer.style.display = "none";
-
+                if (isCurrentlyActive) {
+                    currentItem.classList.remove("active");
+                    if (currentAnswer) currentAnswer.style.display = "none";
+                } else {
+                    currentItem.classList.add("active");
+                    if (currentAnswer) currentAnswer.style.display = "block";
                 }
-
             });
-
-            // Toggle current FAQ
-            if (currentItem.classList.contains("active")) {
-
-                currentItem.classList.remove("active");
-                currentAnswer.style.display = "none";
-
-            } else {
-
-                currentItem.classList.add("active");
-                currentAnswer.style.display = "block";
-
-            }
-
         });
-
-    });
-
+    }
 });
-
-// loved by thousend and Faq section end here -------------------------------------------->>
