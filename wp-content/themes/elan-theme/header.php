@@ -27,6 +27,9 @@
     <nav class="main-navbar">
         <!-- Left Side: Category Links -->
         <div class="nav-left">
+             <button class="mobile-menu-btn" id="mobileMenuBtn">
+        ☰
+    </button>
             <!-- Future dynamic links for Women and Men -->
             <a href="<?php echo esc_url( home_url( '/women' ) ); ?>" class="nav-item">Women</a>
             <a href="<?php echo esc_url( home_url( '/mens' ) ); ?>" class="nav-item">Men's</a>
@@ -45,7 +48,7 @@
         <div class="nav-right">
             <a href="#" class="nav-utility-item">Help</a>
             <a href="#" class="nav-utility-item">Gift cards</a>
-            <a href="#" class="nav-utility-item">Sign In</a>
+            <a href="#" class="nav-utility-item sign-in-link">Sign In</a>
             <!-- CTA Button linking to our React Quiz -->
             <a href="#/step-1" class="cta-quiz-btn">Take your style quiz</a>
         </div>

@@ -259,6 +259,62 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+// How it works mobile view js ---------------------------------------------------------->
+
+document.addEventListener("DOMContentLoaded",function(){
+
+if(window.innerWidth>991) return;
+
+const slider=document.querySelector(".steps-slider-mobile");
+
+const cards=document.querySelectorAll(".step-card");
+
+if(!slider || cards.length===0) return;
+
+const dots=document.createElement("div");
+
+dots.className="steps-slider-dots";
+
+cards.forEach((card,index)=>{
+
+const dot=document.createElement("span");
+
+if(index===0) dot.classList.add("active");
+
+dots.appendChild(dot);
+
+});
+
+slider.after(dots);
+
+const allDots=dots.querySelectorAll("span");
+
+slider.addEventListener("scroll",()=>{
+
+let active=0;
+
+cards.forEach((card,i)=>{
+
+const rect=card.getBoundingClientRect();
+
+if(rect.left<150) active=i;
+
+});
+
+allDots.forEach(dot=>dot.classList.remove("active"));
+
+if(allDots[active]){
+
+allDots[active].classList.add("active");
+
+}
+
+});
+
+});
+// How it works mobile view js End here ------------------------------------------------->
+
+
 // loved by thousend and FAQ section -------------------------->>
 
 document.addEventListener("DOMContentLoaded", function () {

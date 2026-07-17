@@ -112,6 +112,7 @@ get_header(); ?>
         </div>
 
         <!-- 3-Column Luxury Steps Grid -->
+         <div class="steps-slider-mobile">
         <div class="steps-grid">
             
             <!-- STEP 1 CARD -->
@@ -215,7 +216,7 @@ get_header(); ?>
                     </div>
                 </div>
             </div>
-
+</div>
         </div>
 
     </div>

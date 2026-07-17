@@ -8,8 +8,8 @@
 // =========================================================================
 if ( isset( $_SERVER['HTTP_HOST'] ) && ( strpos( $_SERVER['HTTP_HOST'], 'localhost' ) !== false || strpos( $_SERVER['HTTP_HOST'], '127.0.0.1' ) !== false ) ) {
     // 1. LOCAL ENVIRONMENT SETUP
-    update_option( 'siteurl', 'http://localhost:8080' );
-    update_option( 'home', 'http://localhost:8080' );
+    update_option( 'siteurl', 'http://0.0.0.0:8080' );
+    update_option( 'home', 'http://0.0.0.0:8080' );
 } else {
     // 2. PRODUCTION ENVIRONMENT SETUP (élan.store / Punycode: xn--lan-9la.store)
     update_option( 'siteurl', 'https://xn--lan-9la.store' );
@@ -44,11 +44,34 @@ wp_enqueue_style(
     '6.7.2'
 );
 
-    // 2. Load Home page CSS (MAPPED TO: assets/css/home-page.css)
-    if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
-        wp_enqueue_style( 'elan-home-style', get_template_directory_uri() . '/assets/css/home-page.css', array(), $theme_version );
-           wp_enqueue_script( 'elan-men-script', get_template_directory_uri() . '/assets/js/front-page.js', array(), $theme_version, true );
-    }
+  // 2. Load Home page CSS
+if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
+
+    // Desktop / Main CSS
+    wp_enqueue_style(
+        'elan-home-style',
+        get_template_directory_uri() . '/assets/css/home-page.css',
+        array(),
+        $theme_version
+    );
+
+    // Mobile CSS
+    wp_enqueue_style(
+        'elan-mobile-home-style',
+        get_template_directory_uri() . '/assets/css/mobile-css/mobile-home-page.css',
+        array( 'elan-home-style' ),
+        $theme_version
+    );
+
+    // Front Page JS
+    wp_enqueue_script(
+        'elan-front-page-script',
+        get_template_directory_uri() . '/assets/js/front-page.js',
+        array(),
+        $theme_version,
+        true
+    );
+}
 
     
         
