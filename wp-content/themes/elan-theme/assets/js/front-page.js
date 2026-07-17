@@ -275,9 +275,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setInterval(changeLovedSlide, 3500);
     }
-
-    // ==========================================================
-    // 4. FAQ  (FAQ ACCORDION)
-    // ==========================================================
-    
 });

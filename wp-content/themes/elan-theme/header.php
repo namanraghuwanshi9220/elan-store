@@ -31,7 +31,7 @@
         ☰
     </button>
             <!-- Future dynamic links for Women and Men -->
-            <a href="<?php echo esc_url( home_url( '/women' ) ); ?>" class="nav-item">Women</a>
+            <a href="<?php echo esc_url( home_url( '/womens' ) ); ?>" class="nav-item">Women</a>
             <a href="<?php echo esc_url( home_url( '/mens' ) ); ?>" class="nav-item">Men's</a>
             <!-- UPDATED: Kids link is now dynamic -->
             <a href="<?php echo esc_url( home_url( '/kids' ) ); ?>" class="nav-item">Kid's</a>
