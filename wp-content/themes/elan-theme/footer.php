@@ -89,13 +89,13 @@
                 <ul>
 
                     <li>
-                        <a href="<?php echo esc_url(home_url('/men')); ?>">
+                        <a href="<?php echo esc_url(home_url('/mens')); ?>">
                             Men's
                         </a>
                     </li>
 
                     <li>
-                        <a href="<?php echo esc_url(home_url('/women')); ?>">
+                        <a href="<?php echo esc_url(home_url('/womens')); ?>">
                             Women's
                         </a>
                     </li>
