@@ -23,7 +23,11 @@ if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $_SERVER['HTTP_X_FORWARDED_P
 // =========================================================================
 
 function elan_enqueue_styles() {
-    $theme_version = '1.0.0';
+   $theme_version = wp_get_theme()->get('Version');
+
+if (WP_DEBUG) {
+    $theme_version = time();
+}
 
     // 1. Load Global Reset & Variables (MAPPED TO: assets/css/global.css)
     wp_enqueue_style( 'elan-global-style', get_template_directory_uri() . '/assets/css/global.css', array(), $theme_version );
