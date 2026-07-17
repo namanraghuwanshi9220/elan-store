@@ -6,14 +6,23 @@
 // =========================================================================
 // DYNAMIC ENVIRONMENT DETECTOR (Localhost vs Production Domain)
 // =========================================================================
-if ( isset( $_SERVER['HTTP_HOST'] ) && ( strpos( $_SERVER['HTTP_HOST'], 'localhost' ) !== false || strpos( $_SERVER['HTTP_HOST'], '127.0.0.1' ) !== false ) ) {
-    // 1. LOCAL ENVIRONMENT SETUP
-    update_option( 'siteurl', 'http://0.0.0.0:8080' );
-    update_option( 'home', 'http://0.0.0.0:8080' );
-} else {
-    // 2. PRODUCTION ENVIRONMENT SETUP (élan.store / Punycode: xn--lan-9la.store)
-    update_option( 'siteurl', 'https://xn--lan-9la.store' );
-    update_option( 'home', 'https://xn--lan-9la.store' );
+if ( isset( $_SERVER['HTTP_HOST'] ) ) {
+    $current_host = $_SERVER['HTTP_HOST']; // Automatically captures host + port (e.g. localhost:8080 or 127.0.0.1:8080)
+
+    // Check if the current host points to a local system
+    if ( strpos( $current_host, 'localhost' ) !== false || 
+         strpos( $current_host, '127.0.0.1' ) !== false || 
+         strpos( $current_host, '0.0.0.0' ) !== false ) {
+        
+        // Dynamically build the local URL using the actual browser port
+        $local_url = 'http://' . $current_host;
+        update_option( 'siteurl', $local_url );
+        update_option( 'home', $local_url );
+    } else {
+        // Production environment
+        update_option( 'siteurl', 'https://xn--lan-9la.store' );
+        update_option( 'home', 'https://xn--lan-9la.store' );
+    }
 }
 
 // Ensure SSL is detected correctly when behind Nginx Reverse Proxy on VPS
@@ -21,93 +30,182 @@ if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $_SERVER['HTTP_X_FORWARDED_P
     $_SERVER['HTTPS'] = 'on';
 }
 // =========================================================================
+// =========================================================================
 
+
+// =========================================================================
+// ENQUEUE SCRIPTS AND STYLES
+// =========================================================================
 function elan_enqueue_styles() {
-   $theme_version = wp_get_theme()->get('Version');
+    $theme_version = wp_get_theme()->get('Version');
 
-if (WP_DEBUG) {
-    $theme_version = time();
-}
+    if (WP_DEBUG) {
+        $theme_version = time(); // Generates a dynamic version timestamp to bypass cache during development
+    }
 
-    // 1. Load Global Reset & Variables (MAPPED TO: assets/css/global.css)
-    wp_enqueue_style( 'elan-global-style', get_template_directory_uri() . '/assets/css/global.css', array(), $theme_version );
+    // =========================================================================
+    // GLOBAL STYLES
+    // =========================================================================
 
-
-
-wp_enqueue_style(
-    'elan-footer-style',
-    get_template_directory_uri() . '/assets/css/footer.css',
-    array('elan-global-style'),
-    $theme_version
-);
-
-wp_enqueue_style(
-    'font-awesome',
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
-    array(),
-    '6.7.2'
-);
-
-  // 2. Load Home page CSS
-if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
-
-    // Desktop / Main CSS
+    // Global Reset & Variables
     wp_enqueue_style(
-        'elan-home-style',
-        get_template_directory_uri() . '/assets/css/home-page.css',
+        'elan-global-style',
+        get_template_directory_uri() . '/assets/css/global.css',
         array(),
         $theme_version
     );
 
-    // Mobile CSS
+    // Footer
     wp_enqueue_style(
-        'elan-mobile-home-style',
-        get_template_directory_uri() . '/assets/css/mobile-css/mobile-home-page.css',
-        array( 'elan-home-style' ),
+        'elan-footer-style',
+        get_template_directory_uri() . '/assets/css/footer.css',
+        array('elan-global-style'),
         $theme_version
     );
 
-    // Front Page JS
+    // FAQ (Available on Home, Men, Women & Kids)
+    wp_enqueue_style(
+        'elan-faq-style',
+        get_template_directory_uri() . '/assets/css/faq.css',
+        array('elan-global-style'),
+        $theme_version
+    );
+
     wp_enqueue_script(
-        'elan-front-page-script',
-        get_template_directory_uri() . '/assets/js/front-page.js',
+        'elan-faq-script',
+        get_template_directory_uri() . '/assets/js/faq.js',
+        array(),
+        $theme_version,
+        true
+    );
+
+    // Font Awesome
+    wp_enqueue_style(
+        'font-awesome',
+        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+        array(),
+        '6.7.2'
+    );
+
+    // =========================================================================
+    // HOME PAGE
+    // =========================================================================
+
+    if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
+
+        // Desktop CSS
+        wp_enqueue_style(
+            'elan-home-style',
+            get_template_directory_uri() . '/assets/css/home-page.css',
+            array(),
+            $theme_version
+        );
+
+        // Mobile CSS
+        wp_enqueue_style(
+            'elan-mobile-home-style',
+            get_template_directory_uri() . '/assets/css/mobile-css/mobile-home-page.css',
+            array('elan-home-style'),
+            $theme_version
+        );
+
+        // Home JS
+        wp_enqueue_script(
+            'elan-front-page-script',
+            get_template_directory_uri() . '/assets/js/front-page.js',
+            array(),
+            $theme_version,
+            true
+        );
+    }
+
+    // =========================================================================
+    // MEN / WOMEN / KIDS
+    // =========================================================================
+
+    if ( is_page_template( array(
+        'templates/page-men.php',
+        'templates/page-women.php',
+        'templates/page-kids.php'
+    ) ) ) {
+
+        // Shared CSS
+        wp_enqueue_style(
+            'elan-common-page-style',
+            get_template_directory_uri() . '/assets/css/common-page.css',
+            array('elan-global-style'),
+            $theme_version
+        );
+
+        // Shared JS
+        wp_enqueue_script(
+            'elan-common-page-script',
+            get_template_directory_uri() . '/assets/js/common-page.js',
+            array(),
+            $theme_version,
+            true
+        );
+    }
+
+    // =========================================================================
+    // ABOUT PAGE
+    // =========================================================================
+
+    if ( is_page_template( 'templates/page-about.php' ) ) {
+
+        wp_enqueue_style(
+            'elan-about-style',
+            get_template_directory_uri() . '/assets/css/about-page.css',
+            array(),
+            $theme_version
+        );
+    }
+
+    // =========================================================================
+    // CATEGORY PAGE
+    // =========================================================================
+
+    if ( is_page_template( 'templates/page-category.php' ) ) {
+
+        wp_enqueue_style(
+            'elan-category-style',
+            get_template_directory_uri() . '/assets/css/category-page.css',
+            array(),
+            $theme_version
+        );
+    }
+
+    // =========================================================================
+    // COMMON THEME JS
+    // =========================================================================
+
+    wp_enqueue_script(
+        'elan-theme-scripts',
+        get_template_directory_uri() . '/assets/js/theme-scripts.js',
         array(),
         $theme_version,
         true
     );
 }
-
-    
-        
-
-    // 3. Load Kids Page CSS (MAPPED TO: templates/page-kids.php and assets/css/kids-page.css)
-    if ( is_page_template( 'templates/page-kids.php' ) ) {
-        wp_enqueue_style( 'elan-kids-style', get_template_directory_uri() . '/assets/css/kids-page.css', array(), $theme_version );
-    }
-
-    // 4. Load About Page CSS (MAPPED TO: templates/page-about.php and assets/css/about-page.css)
-    if ( is_page_template( 'templates/page-about.php' ) ) {
-        wp_enqueue_style( 'elan-about-style', get_template_directory_uri() . '/assets/css/about-page.css', array(), $theme_version );
-    }
-
-    // 5. Load Category Page CSS (MAPPED TO: templates/page-category.php and assets/css/category-page.css)
-    if ( is_page_template( 'templates/page-category.php' ) ) {
-        wp_enqueue_style( 'elan-category-style', get_template_directory_uri() . '/assets/css/category-page.css', array(), $theme_version );
-    }
-
-      // 6. Load Men's Page CSS & JS (MAPPED TO: templates/page-men.php)
-    if ( is_page_template( 'templates/page-men.php' ) ) {
-        // Enqueue CSS for Men's page
-        wp_enqueue_style( 'elan-men-style', get_template_directory_uri() . '/assets/css/mens-page.css', array(), $theme_version );
-        
-        // Enqueue JS for Men's page animation
-        wp_enqueue_script( 'elan-men-script', get_template_directory_uri() . '/assets/js/mens-page.js', array(), $theme_version, true );
-    }
-
-    // 7 footer 
-
-
-    // Enqueue Common JS (MAPPED TO: assets/js/)
-    wp_enqueue_script( 'elan-theme-scripts', get_template_directory_uri() . '/assets/js/theme-scripts.js', array(), $theme_version, true );
-}
 add_action( 'wp_enqueue_scripts', 'elan_enqueue_styles' );
+
+
+// =========================================================================
+// BODY CLASSES
+// =========================================================================
+
+function elan_add_body_classes( $classes ) {
+
+    if ( is_page_template( 'templates/page-men.php' ) ) {
+        $classes[] = 'page-men';
+
+    } elseif ( is_page_template( 'templates/page-women.php' ) ) {
+        $classes[] = 'page-women';
+
+    } elseif ( is_page_template( 'templates/page-kids.php' ) ) {
+        $classes[] = 'page-kids';
+    }
+
+    return $classes;
+}
+add_filter( 'body_class', 'elan_add_body_classes' );

@@ -1,3 +1,83 @@
+
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #b7b7b7;
+    --light: #ffffff; 
+    --transition: .7s cubic-bezier(.22,1,.36,1);
+}
+
+/* Scoped Theme Accent overrides */
+body.page-men {
+    --accent: #d4af37; /* Gold theme */
+}
+
+body.page-women {
+    --black: #1E121E;
+    --accent: #A64D79; /* Berry theme */
+}
+
+body.page-kids {
+    --accent: #4CAF50; /* Playful Green theme */
+}
+
+/* --- BASE RESET --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+#main-content,
+main,
+.site-main,
+.entry-content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --------------------------------------------------------------------------> */
+
+
 .site-footer{
 
     background:#F8F6F3;

@@ -4,93 +4,87 @@ Template Name: Men's Page
 */
 
 get_header();
+
+// =========================================================================
+// 1. CONFIGURE YOUR MEN'S PAGE SLIDES HERE
+// =========================================================================
+$men_slides = [
+    [
+        "title"       => "I never have time to shop",
+        "description" => "Your stylist handpicks outfits based on your size, lifestyle and budget.",
+        "image"       => "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
+    ],
+    [
+        "title"       => "Upgrade Your Activewear",
+        "description" => "Performance styles curated just for you.",
+        "image"       => "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889126/12_24_47_PM_izsexz.png"
+    ],
+    [
+        "title"       => "Meeting Ready Style",
+        "description" => "Professional tailoring delivered to your door.",
+        "image"       => "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889112/ChatGPT_Image_Jul_1_2026_12_24_54_PM_h6v9br.png"
+    ],
+    [
+        "title"       => "Weekend Style Made Effortless",
+        "description" => "Relaxed fits designed for comfort and confidence.",
+        "image"       => "https://res.cloudinary.com/nyvax6v5/image/upload/v1782889109/ChatGPT_Image_Jul_1_2026_12_24_59_PM_fon2yq.png"
+    ]
+];
 ?>
 
-<section class="elan-editorial-hero">
+<!-- 2. INJECT THE SLIDES DATA INTO THE MAIN SECTION CONTAINER -->
+<section class="elan-editorial-hero" data-slides="<?php echo esc_attr( json_encode( $men_slides ) ); ?>">
 
     <!-- Background Slider -->
     <div class="hero-slider">
-
         <div class="hero-slide active">
-
+            <!-- First slide image as initial fallback -->
             <img
                 id="dynamic-image"
-                src="https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png"
+                src="<?php echo esc_url( $men_slides[0]['image'] ); ?>"
                 alt="ELAN Men"
                 loading="eager"
                 fetchpriority="high">
-
         </div>
-
     </div>
 
     <!-- Dark Overlay -->
-
     <div class="hero-overlay"></div>
 
     <!-- Hero Content -->
-
     <div class="hero-content">
-
         <span class="hero-label">
             ELAN MEN
         </span>
 
-        <h1
-            id="dynamic-quote"
-            class="hero-title">
-            I never have time to shop
+        <!-- First slide title as initial fallback -->
+        <h1 id="dynamic-quote" class="hero-title">
+            <?php echo esc_html( $men_slides[0]['title'] ); ?>
         </h1>
 
-        <p
-            id="dynamic-subtext"
-            class="hero-description">
-
-            Your stylist handpicks outfits based on your size,
-            lifestyle and budget.
-
+        <!-- First slide description as initial fallback -->
+        <p id="dynamic-subtext" class="hero-description">
+            <?php echo esc_html( $men_slides[0]['description'] ); ?>
         </p>
 
         <div class="hero-buttons">
-
-            <a
-                href="<?php echo esc_url(site_url('/style-quiz')); ?>"
-                class="hero-btn">
-
+            <a href="<?php echo esc_url(site_url('/style-quiz')); ?>" class="hero-btn">
                 Take The Quiz
-
-                <span>
-
-                    →
-
-                </span>
-
+                <span>→</span>
             </a>
-
         </div>
-
     </div>
 
-    <!-- Slider Navigation -->
-
+    <!-- 3. RENDER SLIDER DOTS DYNAMICALLY BASED ON ARRAY SIZE -->
     <div class="hero-navigation">
-
-        <span class="hero-dot active"></span>
-
-        <span class="hero-dot"></span>
-
-        <span class="hero-dot"></span>
-
-        <span class="hero-dot"></span>
-
+        <?php foreach ( $men_slides as $index => $slide ) : ?>
+            <span class="hero-dot <?php echo $index === 0 ? 'active' : ''; ?>"></span>
+        <?php endforeach; ?>
     </div>
 
     <!-- Scroll Down -->
-
     <div class="scroll-indicator">
-
         <span></span>
-
     </div>
 
 </section>
@@ -117,9 +111,6 @@ get_header();
             <div class="step-card">
                 <div class="step-media-container">
                     <span class="step-number">01</span>
-                    
-                    <!-- 📸 CLOUDINARY IMAGE PLACEHOLDER FOR STEP 1 -->
-                    <!-- Apni Cloudinary Image URL niche src="" ke andar lagayein -->
                     <img 
                         class="step-main-img" 
                         src="https://res.cloudinary.com/nyvax6v5/image/upload/v1782972858/2_2026_11_40_58AM_fn8hhd.png" 
@@ -129,7 +120,6 @@ get_header();
                 
                 <div class="step-footer">
                     <div class="step-icon">
-                        <!-- Premium Minimalist SVG Clipboard Icon -->
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                             <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
@@ -147,16 +137,12 @@ get_header();
             <div class="step-card">
                 <div class="step-media-container">
                     <span class="step-number">02</span>
-                    
-                    <!-- 📸 CLOUDINARY IMAGE PLACEHOLDER FOR STEP 2 -->
-                    <!-- Apni Cloudinary Image URL niche src="" ke andar lagayein -->
                     <img 
                         class="step-main-img" 
                         src="https://res.cloudinary.com/nyvax6v5/image/upload/v1782972862/l2_2026_11_41_10AM_z3xv9r.png" 
                         alt="ELAN Expert Stylists" 
                         loading="lazy">
                     
-                    <!-- Floating Luxury Glassmorphism Badge -->
                     <div class="curator-floating-badge">
                         <span class="badge-spark">✦</span>
                         <p>Your Stylist is curating your Fix</p>
@@ -166,7 +152,6 @@ get_header();
                 
                 <div class="step-footer">
                     <div class="step-icon">
-                        <!-- Premium Minimalist SVG User Icon -->
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
@@ -183,16 +168,12 @@ get_header();
             <div class="step-card">
                 <div class="step-media-container">
                     <span class="step-number">03</span>
-                    
-                    <!-- 📸 CLOUDINARY IMAGE PLACEHOLDER FOR STEP 3 -->
-                    <!-- Apni Cloudinary Image URL niche src="" ke andar lagayein -->
                     <img 
                         class="step-main-img" 
                         src="https://res.cloudinary.com/nyvax6v5/image/upload/v1782972865/2_202611_41_22AM_mujpop.png" 
                         alt="ELAN Premium Benefit" 
                         loading="lazy">
                     
-                    <!-- Floating Luxury Discount Card Overlay -->
                     <div class="discount-floating-badge">
                         <span class="benefit-label">Your Style. Delivered.</span>
                         <h5>$20 OFF</h5>
@@ -202,7 +183,6 @@ get_header();
                 
                 <div class="step-footer">
                     <div class="step-icon">
-                        <!-- Premium Minimalist SVG Tag Icon -->
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
                             <line x1="7" y1="7" x2="7.01" y2="7"></line>
@@ -324,5 +304,5 @@ get_header();
 
     </div>
 </section>
-
+<?php get_template_part('templates/template-parts/faq'); ?>
 <?php get_footer(); ?>

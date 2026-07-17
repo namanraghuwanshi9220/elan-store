@@ -397,16 +397,6 @@ WHY ELAN SECTION
 <!-- ai recomandetion section end here ------------------------------------------------------------ -->
 
 
-
-<?php
-/**
- * The default template for the front page / home page
- */
-
-get_header(); ?>
-
-
-
 <!-- ==========================================
         LOVED BY THOUSANDS
 ========================================== -->
