@@ -1,0 +1,344 @@
+/* --- MAIN EDITORIAL GRID LAYOUT --- */
+.elan-login-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    
+    /* 1. Add dynamic margin-top to push the layout safely below the header */
+    margin-top: var(--header-height, 130px);
+    
+    /* 2. Subtract the dynamic header height from viewport to prevent overflow scrolling */
+    min-height: calc(100vh - var(--header-height, 130px));
+    
+    width: 100%;
+    background-color: var(--elan-white);
+    animation: elanFadeUp 1s var(--transition-smooth) forwards;
+}
+
+/* --- LEFT COLUMN: COVER IMAGE SIDE --- */
+.elan-login-hero-side {
+    position: relative;
+    background-image: url('https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png');
+    background-size: cover;
+    background-position: center 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    /* 3. Increased left-hand padding/gap to 7vw for comfortable breathing room */
+    padding: 60px 6% 60px 7vw; 
+    
+    color: var(--elan-white);
+    overflow: hidden;
+}
+
+
+.elan-login-hero-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17,17,17,0.3) 0%, rgba(17,17,17,0.1) 40%, rgba(17,17,17,0.65) 100%);
+    z-index: 1;
+}
+
+.elan-login-hero-top,
+.elan-login-hero-middle,
+.elan-login-hero-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.elan-login-hero-top .brand-subtag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    opacity: 0.9;
+    text-transform: uppercase;
+}
+
+.elan-login-hero-middle {
+    max-width: 440px;
+}
+
+.elan-login-hero-middle h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 4vw, 56px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.elan-login-hero-middle p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Value Props Layout */
+.elan-login-hero-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.elan-login-prop-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.elan-login-prop-item svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.2;
+}
+
+.elan-login-prop-item span {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.4;
+}
+
+/* --- RIGHT COLUMN: SECURITY LOGIN CONTAINER --- */
+.elan-login-form-side {
+    background-color: var(--elan-alabaster);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 8%;
+    position: relative;
+}
+
+.elan-login-form-top-link {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--elan-muted);
+    padding-right: 8px;
+}
+
+.elan-login-form-top-link a {
+    color: var(--elan-gold);
+    margin-left: 8px;
+    text-decoration: none;
+    transition: color var(--transition-micro);
+}
+
+.elan-login-form-top-link a:hover {
+    color: var(--elan-noir);
+}
+
+/* Form Card */
+.elan-auth-card {
+    background: var(--elan-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(17, 17, 17, 0.03);
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    margin: auto 0;
+}
+
+.elan-auth-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.elan-auth-card-header h2 {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    color: var(--elan-noir);
+    margin-bottom: 8px;
+}
+
+.elan-auth-card-header p {
+    font-size: 12px;
+    color: var(--elan-muted);
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.elan-form-accent-line {
+    width: 32px;
+    height: 2px;
+    background-color: var(--elan-gold);
+}
+
+.elan-api-error {
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #fef2f2;
+    border-left: 2px solid #ef4444;
+    font-size: 12px;
+    color: #dc2626;
+    font-weight: 500;
+    text-align: left;
+    animation: elanFadeUp 0.4s var(--transition-smooth) forwards;
+}
+
+/* Checkbox Row */
+.elan-password-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+.elan-remember-me-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(17, 17, 17, 0.7);
+    cursor: pointer;
+}
+
+.elan-remember-me-checkbox {
+    border-radius: 4px;
+    border-color: rgba(17, 17, 17, 0.12);
+    color: var(--elan-gold);
+}
+
+.elan-forgot-password-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--elan-gold);
+    text-decoration: none;
+    transition: color var(--transition-micro);
+}
+
+.elan-forgot-password-link:hover {
+    color: var(--elan-noir);
+}
+
+/* Submit Button */
+.elan-btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    padding: 0 40px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--elan-noir);
+    background-color: var(--elan-noir);
+    color: var(--elan-white);
+    cursor: pointer;
+    transition: all var(--transition-micro);
+}
+
+.elan-btn-submit:hover {
+    background-color: var(--elan-charcoal);
+    border-color: var(--elan-charcoal);
+    transform: translateY(-2px);
+    box-shadow: var(--elan-shadow-md);
+}
+
+.elan-btn-submit:disabled {
+    background-color: var(--elan-muted);
+    border-color: var(--elan-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Spinner */
+.elan-loader-spin {
+    animation: elanSpin 1s linear infinite;
+    height: 20px;
+    width: 20px;
+    color: currentColor;
+}
+
+@keyframes elanSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* OR Separator */
+.elan-or-separator {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 24px 0;
+}
+
+.elan-or-line {
+    width: 100%;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.elan-or-text {
+    position: absolute;
+    padding: 0 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--elan-muted);
+    background-color: var(--elan-white);
+}
+
+/* Social Buttons Grid */
+.elan-social-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Safe Badge */
+.elan-secure-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(127, 127, 127, 0.8);
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.elan-secure-foot svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* --- RESPONSIVE MEDIA BREAKPOINTS --- */
+@media (max-width: 991px) {
+    .elan-login-layout {
+        grid-template-columns: 1fr;
+    }
+    .elan-login-hero-side {
+        display: none;
+    }
+    .elan-login-form-side {
+        min-height: 80vh;
+        padding: 60px 24px;
+    }
+}

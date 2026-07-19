@@ -1,30 +1,18 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import path from "path";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-export default defineConfig({
-  plugins: [react()],
-
-  build: {
-    outDir: "dist",
-    emptyOutDir: true,
-    sourcemap: false,
-
-    rollupOptions: {
-      // React entry point
-      input: path.resolve(__dirname, "src/index.jsx"),
-
-      output: {
-        entryFileNames: "assets/[name].js",
-        chunkFileNames: "assets/[name]-[hash].js",
-        assetFileNames: "assets/[name]-[hash].[ext]",
-      },
-    },
-  },
-
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "src"),
-    },
-  },
+export default defineConfig(({ command }) => {
+  return {
+    plugins: [react()],
+    // Dynamic Base Path: '/' for local dev server, custom path for production builds
+    base: command === 'serve' ? '/' : '/wp-content/plugins/elan-core/dist/',
+    build: {
+      manifest: true,
+      outDir: 'dist',
+      assetsDir: 'assets',
+      rollupOptions: {
+        input: 'src/main.jsx'
+      }
+    }
+  };
 });

@@ -1,0 +1,81 @@
+/* --- GLOBAL RESETS & BASE STYLES --- */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--elan-white);
+    color: var(--elan-noir);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+}
+
+/* --- REUSABLE BRAND UTILITIES --- */
+.elan-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--elan-shadow-glass);
+}
+
+.elan-glass-dark {
+    background: rgba(17, 17, 17, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--elan-shadow-lg);
+}
+
+.elan-hover-scale {
+    transition: transform var(--transition-micro), box-shadow var(--transition-micro);
+}
+
+.elan-hover-scale:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elan-shadow-md);
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes elanFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: elanFadeUp 1s var(--transition-smooth) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--elan-alabaster);
+}
+::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--elan-muted);
+}
