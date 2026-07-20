@@ -21,7 +21,7 @@ services:
   wordpress:
     depends_on:
       - db
-    image: wordpress:php8.2-fpm-alpine # Standard stable FPM release
+    image: wordpress:7.0-php8.5-fpm-alpine
     container_name: elan_wp
     restart: always
     expose:
@@ -31,14 +31,11 @@ services:
       WORDPRESS_DB_USER: ${DB_USER}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_SITE_URL: https://xn--lan-9la.store # Punycode for élan.store
     volumes:
-      # Mount the entire wp-content folder from your host repository (DX & CI/CD friendly)
-      - ./wp-content:/var/www/html/wp-content:z
-      # Persist user uploaded media separately
-      - elan_wp_uploads:/var/www/html/wp-content/uploads:z
+      - ./wp-content/plugins/elan-core:/var/www/html/wp-content/plugins/elan-core:z
+      - ./wp-content/themes/elan-theme:/var/www/html/wp-content/themes/elan-theme:z
       - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini:z
-      - ./docker/php/wp-config.php:/var/www/html/wp-config.php:ro
+      - elan_wp_data:/var/www/html:z
 
   # 3. Nginx Web Server Container (Fedora Secure)
   webserver:
@@ -48,15 +45,15 @@ services:
     container_name: elan_webserver
     restart: always
     ports:
-      - "127.0.0.1:8080:80"
+      - "8080:80"
     volumes:
-      # Match identical file structures for Nginx static assets routing
-      - ./wp-content:/var/www/html/wp-content:z
-      - elan_wp_uploads:/var/www/html/wp-content/uploads:z
-      - ./docker/nginx:/etc/nginx/conf.d:ro,z 
+      - elan_wp_data:/var/www/html:z
+      - ./wp-content/plugins/elan-core:/var/www/html/wp-content/plugins/elan-core:z
+      - ./wp-content/themes/elan-theme:/var/www/html/wp-content/themes/elan-theme:z
+      - ./docker/nginx:/etc/nginx/conf.d:ro,z # Added :z for Nginx config
       - elan_nginx_logs:/var/log/nginx:z
 
 volumes:
   elan_db_data:
-  elan_wp_uploads: # Focused persistent named volume for user uploads
+  elan_wp_data:
   elan_nginx_logs:
