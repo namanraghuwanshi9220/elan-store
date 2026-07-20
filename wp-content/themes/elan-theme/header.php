@@ -23,6 +23,8 @@
         <button class="promo-close" onclick="this.parentElement.style.display='none'">×</button>
     </div>
 
+    <!-- kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk -->
+
     <!-- 2. Main Navigation Bar -->
     <nav class="main-navbar">
         <!-- Left Side: Category Links -->
@@ -45,12 +47,15 @@
         </div>
 
         <!-- Right Side: Utility Links & CTA -->
-        <div class="nav-right">
+           <div class="nav-right">
             <a href="#" class="nav-utility-item">Help</a>
             <a href="#" class="nav-utility-item">Gift cards</a>
-            <a href="#" class="nav-utility-item sign-in-link">Sign In</a>
-            <!-- CTA Button linking to our React Quiz -->
-            <a href="#/step-1" class="cta-quiz-btn">Take your style quiz</a>
+            
+            <!-- NAMESPACED SECURE LOGIN LINK -->
+            <a href="<?php echo esc_url( home_url( '/app/login' ) ); ?>" class="nav-utility-item sign-in-link">Sign In</a>
+            
+            <!-- NAMESPACED SECURE QUIZ LINK -->
+            <a href="<?php echo esc_url( home_url( '/app/quiz' ) ); ?>" class="cta-quiz-btn">Take your style quiz</a>
         </div>
     </nav>
 </header>
