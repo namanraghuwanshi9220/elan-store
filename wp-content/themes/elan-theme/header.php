@@ -14,14 +14,7 @@
 
 <header class="site-header">
     <!-- 1. Top Announcement Bar (Mint Green Promo Bar) -->
-    <!-- <div class="promo-bar">
-        <div class="promo-content">
-            <span class="promo-icon">🎁</span> 
-            First Fix offer! $20 off + waived styling fee. 
-            <a href="#" class="promo-link">See details</a>
-        </div>
-        <button class="promo-close" onclick="this.parentElement.style.display='none'">×</button>
-    </div> -->
+   
 
     <!-- kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk -->
 
