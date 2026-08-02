@@ -1,0 +1,231 @@
+/* ==========================================================
+   AUTH LAYOUT
+   Shared layout for Login / Signup / Forgot Password
+========================================================== */
+
+:root{
+
+    --header-height:90px;
+
+    --auth-bg:#F8F8F6;
+
+    --card-bg:#ffffff;
+
+    --text:#181818;
+
+    --muted:#7A7A7A;
+
+    --gold:#C8A45D;
+
+    --border:#E6E6E6;
+
+    --shadow:
+        0 25px 70px rgba(0,0,0,.06);
+
+    --radius:24px;
+
+}
+
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+body.elan-react-app{
+
+    background:var(--auth-bg);
+
+    overflow-x:hidden;
+
+}
+
+
+/* Hide WordPress footer only on auth pages */
+
+body.elan-react-app footer,
+body.elan-react-app #colophon,
+body.elan-react-app .site-footer,
+body.elan-react-app .footer-wrapper{
+
+    display:none !important;
+
+}
+
+
+/* ==========================================================
+   REACT ROOT
+========================================================== */
+
+#elan-react-root{
+
+    width:100%;
+
+}
+
+
+/* ==========================================================
+   AUTH LAYOUT
+========================================================== */
+
+.elan-auth-layout{
+
+    width:100%;
+
+    min-height:calc(100vh - var(--header-height));
+
+    padding:
+
+        calc(var(--header-height) + 40px)
+
+        20px
+
+        60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #FAF9F7 0%,
+            #F4F2EE 100%
+        );
+
+}
+
+
+/* ==========================================================
+   COMMON CARD
+========================================================== */
+
+.auth-card{
+
+    width:100%;
+
+    max-width:520px;
+
+    background:var(--card-bg);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    border:1px solid rgba(0,0,0,.04);
+
+}
+
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+@keyframes authFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.auth-card{
+
+    animation:authFade .6s ease;
+
+}
+
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media(max-width:991px){
+
+.elan-auth-layout{
+
+padding:
+
+calc(var(--header-height) + 25px)
+
+20px
+
+40px;
+
+}
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:768px){
+
+:root{
+
+--header-height:72px;
+
+}
+
+.elan-auth-layout{
+
+padding:
+
+calc(var(--header-height) + 20px)
+
+16px
+
+30px;
+
+}
+
+.auth-card{
+
+border-radius:18px;
+
+}
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media(max-width:480px){
+
+.elan-auth-layout{
+
+padding:
+
+calc(var(--header-height) + 16px)
+
+14px
+
+24px;
+
+}
+
+.auth-card{
+
+border-radius:16px;
+
+}
+
+}

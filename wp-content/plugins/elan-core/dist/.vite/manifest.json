@@ -1,11 +1,18 @@
 {
+  "src/assets/images/login-page.png": {
+    "file": "assets/login-page-CZ4s73Lf.png",
+    "src": "src/assets/images/login-page.png"
+  },
   "src/main.jsx": {
-    "file": "assets/main-BQiWs7w-.js",
+    "file": "assets/main-Cn1qh5GA.js",
     "name": "main",
     "src": "src/main.jsx",
     "isEntry": true,
     "css": [
-      "assets/main-LcUeL5WH.css"
+      "assets/main-BZKwMmQM.css"
+    ],
+    "assets": [
+      "assets/login-page-CZ4s73Lf.png"
     ]
   }
 }

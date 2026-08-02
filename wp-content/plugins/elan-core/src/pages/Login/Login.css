@@ -1,37 +1,74 @@
-/* --- MAIN EDITORIAL GRID LAYOUT --- */
-.elan-login-layout {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    
-    /* 1. Add dynamic margin-top to push the layout safely below the header */
-    margin-top: var(--header-height, 130px);
-    
-    /* 2. Subtract the dynamic header height from viewport to prevent overflow scrolling */
-    min-height: calc(100vh - var(--header-height, 130px));
-    
-    width: 100%;
-    background-color: var(--elan-white);
-    animation: elanFadeUp 1s var(--transition-smooth) forwards;
+/* ==========================================================================
+   VIEWPORT LOCK & WORDPRESS THEME FOOTER REMOVAL (DOUBLE-FALLBACK)
+   ========================================================================== */
+body.elan-react-app,
+body:has(.elan-login-layout) {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+    background: #f7f5f2;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-/* --- LEFT COLUMN: COVER IMAGE SIDE --- */
+/* Automatically hides the WordPress theme footer on your React pages */
+body.elan-react-app footer,
+body.elan-react-app .site-footer,
+body.elan-react-app #colophon,
+body.elan-react-app .site-footer-wrapper,
+body:has(.elan-login-layout) footer,
+body:has(.elan-login-layout) .site-footer,
+body:has(.elan-login-layout) #colophon,
+body:has(.elan-login-layout) .site-footer-wrapper {
+    display: none !important;
+}
+
+/* ==========================================================================
+   MAIN EDITORIAL LAYOUT (VIEWPORT CONSTRAINED)
+   ========================================================================== */
+.elan-login-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr; /* Matches Figma's proportions */
+    width: 100%;
+    
+    /* 1. Offset layout below the fixed navbar */
+    margin-top: var(--header-height, 130px);
+    
+    /* 2. Lock height to exactly 100% of remaining screen height */
+    height: calc(100vh - var(--header-height, 130px));
+    
+    /* Disable any page-level scrolling */
+    overflow: hidden;
+    background-color: var(--elan-white);
+    animation: elanFadeUp 1s var(--transition-smooth, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: EDITORIAL COVER IMAGE SIDE
+   ========================================================================== */
 .elan-login-hero-side {
     position: relative;
-    background-image: url('https://res.cloudinary.com/nyvax6v5/image/upload/v1782889128/ChatGPT_Image_Jul_1_2026_12_24_41_PM_rkoas5.png');
+    background-image: url('../../assets/images/login-page.png'); /* Replace with your specific couple/blazer lifestyle image */
     background-size: cover;
-    background-position: center 20%;
+    background-position: center 1%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     
-    /* 3. Increased left-hand padding/gap to 7vw for comfortable breathing room */
-    padding: 60px 6% 60px 7vw; 
-    
+    /* Elegant relative gap matching homepage grid margins */
+    padding: clamp(40px, 6vh, 80px) 7vw; 
     color: var(--elan-white);
     overflow: hidden;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-
+/* Dark gradient mask for professional contrast overlay */
 .elan-login-hero-side::before {
     content: "";
     position: absolute;
@@ -47,25 +84,44 @@
     z-index: 2;
 }
 
-.elan-login-hero-top .brand-subtag {
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 600;
-    opacity: 0.9;
-    text-transform: uppercase;
+/* Logo and Tagline */
+.elan-login-hero-top h3 {
+    font-family: var(--font-serif, "Playfair Display"), serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: #C5A15A; /* Gold Brand */
+    margin-bottom: 4px;
 }
 
+.elan-login-hero-top .brand-subtag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0.8;
+}
+
+.elan-login-hero-top .hero-divider-line {
+    width: 40px;
+    height: 1px;
+    background-color: #C5A15A;
+    margin-top: 12px;
+}
+
+/* Main Content Text */
 .elan-login-hero-middle {
-    max-width: 440px;
+    max-width: 480px;
 }
 
 .elan-login-hero-middle h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(38px, 4vw, 56px);
+    font-family: var(--font-serif, "Playfair Display"), serif;
+    font-size: clamp(34px, 3.5vw, 48px);
     line-height: 1.1;
     font-weight: 700;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: #fff;
 }
 
 .elan-login-hero-middle p {
@@ -75,82 +131,77 @@
     font-weight: 500;
 }
 
-/* Value Props Layout */
+/* Bottom Value Props Grid */
 .elan-login-hero-bottom {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    padding-top: 32px;
+    gap: 20px;
+    padding-top: 24px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .elan-login-prop-item {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
 }
 
-.elan-login-prop-item svg {
-    width: 24px;
-    height: 24px;
+.elan-login-prop-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 8px;
-    stroke: currentColor;
+}
+
+.elan-login-prop-item-header svg {
+    width: 22px;
+    height: 22px;
+    stroke: #C5A15A; /* Gold */
     fill: none;
     stroke-width: 1.2;
 }
 
-.elan-login-prop-item span {
-    font-size: 10px;
+.elan-login-prop-item-header span {
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    line-height: 1.4;
+    color: #C5A15A;
 }
 
-/* --- RIGHT COLUMN: SECURITY LOGIN CONTAINER --- */
+.elan-login-prop-item p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: FORM CARD SIDE (VERTICALLY CENTERED)
+   ========================================================================== */
 .elan-login-form-side {
     background-color: var(--elan-alabaster);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 40px 8%;
+    justify-content: center; /* Vertically center the card */
+    align-items: center;     /* Horizontally center the card */
+    padding: 20px 15%;
     position: relative;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-.elan-login-form-top-link {
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-    color: var(--elan-muted);
-    padding-right: 8px;
-}
-
-.elan-login-form-top-link a {
-    color: var(--elan-gold);
-    margin-left: 8px;
-    text-decoration: none;
-    transition: color var(--transition-micro);
-}
-
-.elan-login-form-top-link a:hover {
-    color: var(--elan-noir);
-}
-
-/* Form Card */
+/* Rounded, soft-shadowed form container card */
 .elan-auth-card {
     background: var(--elan-white);
     border-radius: var(--radius-lg);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.02);
     border: 1px solid rgba(17, 17, 17, 0.03);
     width: 100%;
     max-width: 440px;
-    padding: 40px;
-    margin: auto 0;
+    padding: clamp(24px, 4vh, 40px) 36px;
+    box-sizing: border-box;
 }
 
 .elan-auth-card-header {
@@ -162,8 +213,8 @@
 }
 
 .elan-auth-card-header h2 {
-    font-family: var(--font-serif);
-    font-size: 30px;
+    font-family: var(--font-serif, "Playfair Display"), serif;
+    font-size: 32px;
     color: var(--elan-noir);
     margin-bottom: 8px;
 }
@@ -172,33 +223,28 @@
     font-size: 12px;
     color: var(--elan-muted);
     font-weight: 500;
+    line-height: 1.5;
+    max-width: 320px;
     margin-bottom: 16px;
 }
 
 .elan-form-accent-line {
     width: 32px;
     height: 2px;
-    background-color: var(--elan-gold);
+    background-color: #C5A15A;
 }
 
-.elan-api-error {
-    padding: 12px;
-    margin-bottom: 20px;
-    background-color: #fef2f2;
-    border-left: 2px solid #ef4444;
-    font-size: 12px;
-    color: #dc2626;
-    font-weight: 500;
-    text-align: left;
-    animation: elanFadeUp 0.4s var(--transition-smooth) forwards;
+/* Custom Spacing overrides inside the card inputs */
+.elan-auth-card .elan-input-group {
+    margin-bottom: 16px;
 }
 
-/* Checkbox Row */
+/* Checkbox and Forgot Row */
 .elan-password-options {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 4px;
+    margin-top: 2px;
     margin-bottom: 20px;
 }
 
@@ -206,7 +252,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: rgba(17, 17, 17, 0.7);
     cursor: pointer;
@@ -215,13 +261,13 @@
 .elan-remember-me-checkbox {
     border-radius: 4px;
     border-color: rgba(17, 17, 17, 0.12);
-    color: var(--elan-gold);
+    color: #C5A15A;
 }
 
 .elan-forgot-password-link {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    color: var(--elan-gold);
+    color: #C5A15A;
     text-decoration: none;
     transition: color var(--transition-micro);
 }
@@ -235,19 +281,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
     width: 100%;
-    height: 52px;
-    padding: 0 40px;
-    font-size: 14px;
+    height: 50px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
     border-radius: var(--radius-sm);
     border: 1px solid var(--elan-noir);
     background-color: var(--elan-noir);
-    color: var(--elan-white);
+    color: #C5A15A; /* Spaced Gold Text */
     cursor: pointer;
     transition: all var(--transition-micro);
+}
+
+.elan-btn-submit span {
+    font-size: 16px;
 }
 
 .elan-btn-submit:hover {
@@ -268,8 +318,8 @@
 /* Spinner */
 .elan-loader-spin {
     animation: elanSpin 1s linear infinite;
-    height: 20px;
-    width: 20px;
+    height: 18px;
+    width: 18px;
     color: currentColor;
 }
 
@@ -284,7 +334,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 24px 0;
+    margin: 18px 0;
 }
 
 .elan-or-line {
@@ -306,33 +356,45 @@
 .elan-social-grid {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
-/* Safe Badge */
-.elan-secure-foot {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(127, 127, 127, 0.8);
-    margin-top: auto;
-    padding-top: 24px;
+.elan-social-grid .elan-social-btn {
+    height: 48px !important;
 }
 
-.elan-secure-foot svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
+/* Signup Redirection text at the bottom */
+.signup-text {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--elan-muted);
 }
 
-/* --- RESPONSIVE MEDIA BREAKPOINTS --- */
-@media (max-width: 991px) {
+.signup-text a {
+    margin-left: 6px;
+    text-decoration: none;
+    color: #C5A15A;
+    font-weight: 700;
+}
+
+.signup-text a:hover {
+    color: var(--elan-noir);
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA OVERRIDES
+   ========================================================================== */
+@media(max-width: 991px) {
+    body.elan-react-app {
+        height: auto !important;
+        overflow: auto !important; /* Restore scrolling on mobile */
+    }
     .elan-login-layout {
         grid-template-columns: 1fr;
+        margin-top: var(--header-height, 70px);
+        min-height: calc(100vh - var(--header-height, 70px));
+        height: auto;
     }
     .elan-login-hero-side {
         display: none;
@@ -340,5 +402,50 @@
     .elan-login-form-side {
         min-height: 80vh;
         padding: 60px 24px;
+        height: auto;
     }
 }
+
+
+/* show password eye css ------------------------------- */
+
+.show-password{
+    position:absolute;
+    top:50%;
+    right:16px;
+    transform:translateY(-50%);
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    background:transparent;
+    cursor:pointer;
+
+    color:#8b8b8b;
+    transition:.25s ease;
+}
+
+.show-password svg{
+    width:20px;
+    height:20px;
+    stroke:currentColor;
+}
+
+.show-password:hover{
+    color:#111;
+}
+
+.show-password:focus{
+    outline:none;
+}
+
+.password-wrapper input{
+    padding-right:56px;
+}
+
+/* show password eye end here --------------------------------------------------- */
