@@ -54,7 +54,7 @@ get_header(); ?>
         <div class="hero-buttons">
 
             <a
-                href="<?php echo esc_url(site_url('/style-quiz')); ?>"
+                href="<?php echo esc_url(site_url('/app/quiz/')); ?>"
                 class="hero-btn">
 
                 Take The Quiz
@@ -328,7 +328,7 @@ WHY ELAN SECTION
                     Our AI gets to know your style.<br>
                     Our Stylists perfect it for you.
                 </p>
-                <a href="<?php echo esc_url(site_url('/style-quiz')); ?>" class="elan-btn">
+                <a href="<?php echo esc_url(site_url('/app/quiz/')); ?>" class="elan-btn">
                     Take your style quiz
                 </a>
             </div>
@@ -589,7 +589,7 @@ WHY ELAN SECTION
             curated to match your style.
         </p>
 
-        <a href="<?php echo home_url('/style-quiz'); ?>" class="hp-banner-btn">
+        <a href="<?php echo home_url('//app/quiz/'); ?>" class="hp-banner-btn">
             Take your style quiz
         </a>
 </div>
