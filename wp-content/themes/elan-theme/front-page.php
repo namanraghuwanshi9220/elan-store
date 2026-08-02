@@ -589,7 +589,7 @@ WHY ELAN SECTION
             curated to match your style.
         </p>
 
-        <a href="<?php echo home_url('//app/quiz/'); ?>" class="hp-banner-btn">
+        <a href="<?php echo home_url('/app/quiz/'); ?>" class="hp-banner-btn">
             Take your style quiz
         </a>
 </div>
