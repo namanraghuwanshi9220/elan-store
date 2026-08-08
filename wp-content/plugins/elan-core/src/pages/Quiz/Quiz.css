@@ -2,7 +2,8 @@
    VIEWPORT LOCK, THEME FOOTER, & PROPS BAR REMOVAL (DOUBLE-FALLBACK)
    ========================================================================== */
 body.elan-react-app,
-body:has(.elan-quiz-layout) {
+body:has(.elan-quiz-layout),
+body:has(.elan-quiz-step-page) {
     height: 100vh !important;
     overflow: hidden !important; /* Disables all vertical scrolling on body */
     margin: 0;
@@ -11,13 +12,16 @@ body:has(.elan-quiz-layout) {
 }
 
 /* 
-   Hides standard theme footer files, footer wrappers, 
-   and standard value props bars on your React app routes.
+   Sweeps and completely hides all potential theme-level footer variations
+   across different WordPress frameworks on active React routes.
 */
 body.elan-react-app footer,
 body.elan-react-app .site-footer,
 body.elan-react-app #colophon,
 body.elan-react-app .site-footer-wrapper,
+body.elan-react-app .footer-container,
+body.elan-react-app #footer,
+body.elan-react-app .footer,
 body.elan-react-app .elan-props-bar,
 body.elan-react-app .elan-what-you-get-section,
 body:has(.elan-quiz-layout) footer,
@@ -364,5 +368,600 @@ body:has(.elan-quiz-layout) .elan-what-you-get-section {
 
     .elan-quiz-foot-item:not(:last-child) {
         border-right: none;
+    }
+}
+
+/* ==========================================================================
+   QUIZ QUESTIONNAIRE STEPS LAYOUT (VIEWPORT CONSTRAINED)
+   ========================================================================== */
+.elan-quiz-step-page {
+    width: 100%;
+    margin-top: var(--header-height, 130px);
+    height: calc(100vh - var(--header-height, 130px));
+    background-color: #FAF6F0; /* Soft warm luxury cream background */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(20px, 3vh, 40px) clamp(20px, 6vw, 80px);
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* --- STEP HEADER (PROGRESS BAR & LOGO) --- */
+.elan-quiz-step-header {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.elan-quiz-step-header-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(12px, 2vh, 20px);
+}
+
+.elan-quiz-step-header-logo {
+    font-family: var(--font-serif, "Playfair Display"), serif;
+    font-size: 16px;
+    letter-spacing: 5px;
+    color: var(--elan-noir);
+    font-weight: 700;
+}
+
+.elan-quiz-step-header-back-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--elan-noir);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.elan-quiz-step-header-back-trigger svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+}
+
+/* Progress bar alignment */
+.elan-quiz-progress-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.elan-quiz-progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(17, 17, 17, 0.05);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.elan-quiz-progress-bar {
+    height: 100%;
+    background-color: #C5A15A; /* Gold indicator */
+    border-radius: var(--radius-full);
+    transition: width var(--transition-smooth);
+}
+
+.elan-quiz-progress-counter {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--elan-muted);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* --- STEP QUESTION TITLE --- */
+.elan-quiz-question-title {
+    font-family: var(--font-serif, "Playfair Display"), serif;
+    font-size: clamp(28px, 4.5vh, 40px);
+    line-height: 1.1;
+    color: var(--elan-noir);
+    text-align: center;
+    margin: clamp(24px, 4vh, 48px) auto clamp(20px, 3.5vh, 36px);
+}
+
+/* --- CARDS OPTIONS GRID --- */
+.elan-quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 2.5vh, 24px);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto auto auto; /* Centers horizontally and pushes vertical balance */
+}
+
+/* --- LUXURY SELECTION CARD --- */
+.elan-quiz-option-card {
+    position: relative;
+    background: var(--elan-white);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: var(--radius-md);
+    padding: clamp(20px, 3vh, 32px) 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.02);
+    transition: border-color var(--transition-micro), transform var(--transition-micro), box-shadow var(--transition-micro);
+    box-sizing: border-box;
+}
+
+.elan-quiz-option-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(17, 17, 17, 0.15);
+    box-shadow: 0 15px 35px rgba(17, 17, 17, 0.04);
+}
+
+/* Active Selected State */
+.elan-quiz-option-card.selected {
+    border: 2px solid #C5A15A !important; /* Thick gold border */
+    transform: none;
+    box-shadow: 0 12px 30px rgba(197, 161, 90, 0.05);
+}
+
+/* Top-right selection checkmark badge */
+.elan-quiz-option-badge-selected {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #C5A15A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--elan-white);
+    animation: elanFadeUp 0.3s var(--transition-smooth) forwards;
+}
+
+.elan-quiz-option-badge-selected svg {
+    width: 10px;
+    height: 10px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 3;
+}
+
+.elan-quiz-option-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--elan-muted);
+    transition: color var(--transition-micro);
+}
+
+.elan-quiz-option-card-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.2;
+}
+
+.elan-quiz-option-card.selected .elan-quiz-option-card-icon {
+    color: #C5A15A; /* Gold icon */
+}
+
+.elan-quiz-option-card-text {
+    font-size: clamp(13px, 1.6vh, 15px);
+    font-weight: 700;
+    color: var(--elan-noir);
+    letter-spacing: 0.2px;
+}
+
+/* --- STEP FOOTER NAVIGATION --- */
+.elan-quiz-step-footer {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: clamp(16px, 2.5vh, 24px);
+}
+
+/* Minimal rounded square back button */
+.elan-quiz-step-btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    background: #F5EFEB; /* Very soft warm back button background */
+    color: var(--elan-noir);
+    cursor: pointer;
+    transition: all var(--transition-micro);
+}
+
+.elan-quiz-step-btn-back:hover {
+    border-color: var(--elan-noir);
+    background-color: var(--elan-white);
+}
+
+.elan-quiz-step-btn-back svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+}
+
+/* Premium wide next button */
+.elan-quiz-step-btn-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: calc(100% - 72px); /* Leaves space for the back button */
+    max-width: 220px;
+    height: 52px;
+    border-radius: 16px; /* Smooth rounded shape */
+    border: 1px solid var(--elan-noir);
+    background-color: var(--elan-noir);
+    color: #C5A15A; /* Gold Text */
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition-micro);
+}
+
+.elan-quiz-step-btn-next:hover {
+    background-color: var(--elan-charcoal);
+    border-color: var(--elan-charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.12);
+}
+
+.elan-quiz-step-btn-next:disabled {
+    background-color: var(--elan-muted);
+    border-color: var(--elan-muted);
+    color: var(--elan-white);
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.elan-quiz-step-btn-next svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA OVERRIDES FOR STEPS
+   ========================================================================== */
+@media(max-width: 768px) {
+    .elan-quiz-step-page {
+        padding: 24px 16px;
+    }
+    .elan-quiz-options-grid {
+        grid-template-columns: 1fr; /* Stack into 1 column on mobile phones */
+        gap: 14px;
+    }
+    .elan-quiz-option-card {
+        flex-direction: row; /* Horizontal layout on mobile for shorter height */
+        justify-content: flex-start;
+        padding: 16px 20px;
+        gap: 16px;
+    }
+}
+
+
+/* ==========================================================================
+   STEP 2: GENDER SELECTION GRID (3 COLUMNS)
+   ========================================================================== */
+.elan-quiz-gender-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2.5vh, 24px);
+    width: 100%;
+    max-width: 680px; /* Expanded container for 3 side-by-side cards */
+    margin: 0 auto auto auto;
+}
+
+.elan-quiz-gender-card {
+    position: relative;
+    background: var(--elan-white);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.02);
+    transition: border-color var(--transition-micro), transform var(--transition-micro), box-shadow var(--transition-micro);
+    box-sizing: border-box;
+}
+
+.elan-quiz-gender-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(17, 17, 17, 0.15);
+    box-shadow: 0 15px 35px rgba(17, 17, 17, 0.05);
+}
+
+/* Selected active state with gold outline */
+.elan-quiz-gender-card.selected {
+    border: 2px solid #C5A15A !important;
+    box-shadow: 0 12px 30px rgba(197, 161, 90, 0.08);
+}
+
+/* Image container */
+.elan-quiz-gender-image-wrapper {
+    width: 100%;
+    height: clamp(200px, 28vh, 310px);
+    overflow: hidden;
+    background-color: #f0ebe4;
+    position: relative;
+}
+
+.elan-quiz-gender-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.6s var(--transition-smooth);
+}
+
+.elan-quiz-gender-card:hover .elan-quiz-gender-image-wrapper img {
+    transform: scale(1.04);
+}
+
+/* White footer label bar */
+.elan-quiz-gender-label-bar {
+    width: 100%;
+    padding: clamp(12px, 1.8vh, 18px) 12px;
+    background: var(--elan-white);
+    text-align: center;
+    border-top: 1px solid rgba(17, 17, 17, 0.03);
+}
+
+.elan-quiz-gender-label-bar span {
+    font-family: var(--font-sans, "Plus Jakarta Sans"), sans-serif;
+    font-size: clamp(13px, 1.6vh, 15px);
+    font-weight: 700;
+    color: var(--elan-noir);
+}
+
+/* Responsive collapse on mobile screens */
+@media(max-width: 640px) {
+    .elan-quiz-gender-grid {
+        grid-template-columns: 1fr; /* Stack vertically on mobile */
+        gap: 16px;
+    }
+    .elan-quiz-gender-image-wrapper {
+        height: 180px;
+    }
+    .elan-quiz-gender-card {
+        flex-direction: row; /* Horizontal preview card on mobile */
+        align-items: center;
+    }
+    .elan-quiz-gender-image-wrapper {
+        width: 120px;
+        height: 100px;
+    }
+    .elan-quiz-gender-label-bar {
+        border-top: none;
+        text-align: left;
+        padding-left: 20px;
+    }
+}
+
+/* ==========================================================================
+   STEP 4: BODY TYPE SELECTION GRID (5 COLUMNS)
+   ========================================================================== */
+.elan-quiz-body-type-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 Columns side-by-side on desktop */
+    gap: clamp(10px, 1.8vh, 18px);
+    width: 100%;
+    max-width: 960px; /* Expanded max-width for 5 clean columns */
+    margin: 0 auto auto auto;
+}
+
+.elan-quiz-body-card {
+    position: relative;
+    background: var(--elan-white);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.02);
+    transition: border-color var(--transition-micro), transform var(--transition-micro), box-shadow var(--transition-micro);
+    box-sizing: border-box;
+}
+
+.elan-quiz-body-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(17, 17, 17, 0.15);
+    box-shadow: 0 15px 35px rgba(17, 17, 17, 0.05);
+}
+
+/* Selected active state with gold outline */
+.elan-quiz-body-card.selected {
+    border: 2px solid #C5A15A !important;
+    box-shadow: 0 12px 30px rgba(197, 161, 90, 0.08);
+}
+
+/* Image container */
+.elan-quiz-body-image-wrapper {
+    width: 100%;
+    height: clamp(130px, 20vh, 220px); /* Proportional height for 5 items */
+    overflow: hidden;
+    background-color: #FAF6F0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.elan-quiz-body-image-wrapper svg,
+.elan-quiz-body-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: clamp(10px, 1.5vh, 16px);
+    box-sizing: border-box;
+    transition: transform 0.6s var(--transition-smooth);
+}
+
+.elan-quiz-body-card:hover .elan-quiz-body-image-wrapper svg,
+.elan-quiz-body-card:hover .elan-quiz-body-image-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Label bar */
+.elan-quiz-body-label-bar {
+    width: 100%;
+    padding: clamp(10px, 1.5vh, 16px) 8px;
+    background: var(--elan-white);
+    text-align: center;
+    border-top: 1px solid rgba(17, 17, 17, 0.03);
+}
+
+.elan-quiz-body-label-bar span {
+    font-family: var(--font-sans, "Plus Jakarta Sans"), sans-serif;
+    font-size: clamp(11.5px, 1.4vh, 13.5px);
+    font-weight: 700;
+    color: var(--elan-noir);
+}
+
+/* --- RESPONSIVE COLLAPSE FOR 5 COLUMNS --- */
+@media(max-width: 991px) {
+    .elan-quiz-body-type-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns on tablet */
+        gap: 14px;
+    }
+}
+
+@media(max-width: 640px) {
+    .elan-quiz-body-type-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+        gap: 12px;
+    }
+    .elan-quiz-body-image-wrapper {
+        height: 140px;
+    }
+}
+
+/* ==========================================================================
+   STEP 5: STYLE PREFERENCES GRID (4x2 COMPACT GRID)
+   ========================================================================== */
+.elan-quiz-preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Columns on desktop */
+    gap: clamp(10px, 1.5vh, 16px);
+    width: 100%;
+    max-width: 820px; /* Highly optimized card width wrapper */
+    margin: 0 auto auto auto;
+}
+
+.elan-quiz-pref-card {
+    position: relative;
+    background: var(--elan-white);
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.02);
+    transition: border-color var(--transition-micro), transform var(--transition-micro), box-shadow var(--transition-micro);
+    box-sizing: border-box;
+}
+
+.elan-quiz-pref-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(17, 17, 17, 0.15);
+    box-shadow: 0 15px 35px rgba(17, 17, 17, 0.05);
+}
+
+/* Selected active state with gold outline */
+.elan-quiz-pref-card.selected {
+    border: 2px solid #C5A15A !important;
+    box-shadow: 0 12px 30px rgba(197, 161, 90, 0.08);
+}
+
+/* Image container */
+.elan-quiz-pref-image-wrapper {
+    width: 100%;
+    height: clamp(100px, 14vh, 160px); /* Tighter height for 8 items */
+    overflow: hidden;
+    background-color: #FAF6F0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.elan-quiz-pref-image-wrapper svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: clamp(14px, 2vh, 22px);
+    box-sizing: border-box;
+    transition: transform 0.6s var(--transition-smooth);
+    color: var(--elan-muted);
+}
+
+.elan-quiz-pref-card.selected .elan-quiz-pref-image-wrapper svg {
+    color: #C5A15A; /* Gold selected icon */
+}
+
+.elan-quiz-pref-card:hover .elan-quiz-pref-image-wrapper svg {
+    transform: scale(1.06);
+}
+
+/* Label bar */
+.elan-quiz-pref-label-bar {
+    width: 100%;
+    padding: clamp(10px, 1.4vh, 14px) 8px;
+    background: var(--elan-white);
+    text-align: center;
+    border-top: 1px solid rgba(17, 17, 17, 0.03);
+}
+
+.elan-quiz-pref-label-bar span {
+    font-family: var(--font-sans, "Plus Jakarta Sans"), sans-serif;
+    font-size: clamp(11.5px, 1.4vh, 13px);
+    font-weight: 700;
+    color: var(--elan-noir);
+}
+
+/* --- RESPONSIVE ADAPTATIONS --- */
+@media(max-width: 768px) {
+    .elan-quiz-preferences-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet/mobile */
+        gap: 12px;
+    }
+    .elan-quiz-pref-image-wrapper {
+        height: 110px;
     }
 }
